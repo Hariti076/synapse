@@ -5,12 +5,12 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'accent'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-wine text-white hover:bg-wine/90 disabled:bg-wine/40',
+    'bg-decanting text-black hover:bg-heather disabled:bg-moonscape/40 disabled:text-heather/50',
   secondary:
-    'bg-surface-elevated text-text border border-border hover:border-primary/40',
-  ghost: 'bg-transparent text-text-muted hover:text-text hover:bg-surface-elevated',
-  danger: 'bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25',
-  accent: 'bg-accent/20 text-accent border border-accent/40 hover:bg-accent/30',
+    'bg-funkie/80 text-heather border border-border hover:border-decanting/70 hover:bg-funkie',
+  ghost: 'bg-transparent text-decanting hover:text-heather hover:bg-funkie/40',
+  danger: 'bg-danger/15 text-danger border border-danger/35 hover:bg-danger/25',
+  accent: 'bg-heather/15 text-heather border border-heather/30 hover:bg-heather/25',
 }
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -29,10 +29,10 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-2 rounded-[10px] font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
         size === 'sm' && 'px-3 py-1.5 text-sm',
-        size === 'md' && 'px-4 py-2 text-sm',
-        size === 'lg' && 'px-5 py-2.5 text-base',
+        size === 'md' && 'px-4 py-2.5 text-sm',
+        size === 'lg' && 'px-5 py-3 text-base',
         variants[variant],
         className,
       )}

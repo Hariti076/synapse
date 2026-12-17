@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+﻿import { useEffect, useState, type FormEvent } from 'react'
 import { AssessmentPanel } from '../components/AssessmentPanel'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -123,7 +123,7 @@ export function Preflight() {
 
       <form
         onSubmit={onSubmit}
-        className="mb-8 space-y-4 rounded-xl border border-border bg-surface p-5"
+        className="mb-8 space-y-4 panel p-5"
       >
         <div>
           <Label htmlFor="pf-title">Title</Label>
@@ -148,7 +148,7 @@ export function Preflight() {
             onChange={(e) => setProposal(e.target.value)}
           />
         </div>
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+        <label className="flex items-center gap-2 text-sm text-decanting">
           <input
             type="checkbox"
             checked={memoryEnabled}
@@ -173,11 +173,11 @@ export function Preflight() {
 
           <section className="rounded-xl border border-accent/30 bg-surface p-5">
             <h3 className="font-display text-xl font-semibold">Human approval</h3>
-            <p className="mt-1 text-sm text-text-muted">
+            <p className="mt-1 text-sm text-decanting">
               Status:{' '}
               <Badge tone="warning">{result.approval_status || 'pending_human_approval'}</Badge>
             </p>
-            <p className="mt-2 text-xs text-accent">
+            <p className="mt-2 text-xs text-heather">
               SYNAPSE does not execute production changes. Record a human decision below.
             </p>
             <div className="mt-4">
@@ -210,9 +210,9 @@ export function Preflight() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-border bg-surface p-5">
+          <section className="panel p-5">
             <h3 className="font-display text-xl font-semibold">Retain outcome learning</h3>
-            <p className="mt-1 text-sm text-text-muted">
+            <p className="mt-1 text-sm text-decanting">
               Capture the retry-handler leak learning so future preflights can recall it.
             </p>
             <form onSubmit={submitOutcome} className="mt-4 space-y-3">
@@ -244,7 +244,7 @@ export function Preflight() {
                   }
                 />
               </div>
-              <label className="flex items-center gap-2 text-sm text-text-muted">
+              <label className="flex items-center gap-2 text-sm text-decanting">
                 <input
                   type="checkbox"
                   checked={outcomeForm.was_recommendation_useful}
@@ -257,7 +257,7 @@ export function Preflight() {
                 />
                 Recommendation was useful
               </label>
-              <label className="flex items-center gap-2 text-sm text-text-muted">
+              <label className="flex items-center gap-2 text-sm text-decanting">
                 <input
                   type="checkbox"
                   checked={outcomeForm.retain_to_hindsight}
@@ -271,7 +271,7 @@ export function Preflight() {
                 {outcomeBusy ? <Spinner /> : null}
                 Submit outcome
               </Button>
-              {outcomeMsg ? <p className="text-sm text-primary">{outcomeMsg}</p> : null}
+              {outcomeMsg ? <p className="text-sm text-heather">{outcomeMsg}</p> : null}
             </form>
           </section>
         </div>
@@ -288,7 +288,7 @@ export function Preflight() {
               >
                 <span>
                   {a.title}{' '}
-                  <span className="text-text-muted">· {a.service}</span>
+                  <span className="text-decanting">· {a.service}</span>
                 </span>
                 <div className="flex gap-2">
                   <Badge tone="muted">{a.risk_level || 'unknown'}</Badge>

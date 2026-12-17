@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Badge } from '../components/ui/Badge'
 import { PageHeader } from '../components/ui/PageHeader'
 import { Spinner } from '../components/ui/Spinner'
@@ -77,17 +77,17 @@ export function Settings() {
         />
       </div>
 
-      <section className="rounded-xl border border-border bg-surface p-5">
+      <section className="panel p-5">
         <h2 className="font-display text-xl">Health</h2>
-        <p className="mt-2 text-sm text-text-muted">
+        <p className="mt-2 text-sm text-decanting">
           Service: {health?.service ?? '—'} · Status: {health?.status ?? '—'} · Hindsight connected:{' '}
           {String(health?.hindsight_connected)} · Groq configured: {String(health?.groq_configured)}
         </p>
-        <p className="mt-4 text-sm text-text-muted">
+        <p className="mt-4 text-sm text-decanting">
           Environment: {data?.env ?? '—'} · Keys location: {data?.notes?.api_keys_location}
         </p>
-        <p className="mt-2 text-sm text-text-muted">Band AI Desktop: {data?.notes?.band_ai_desktop}</p>
-        <p className="mt-2 text-sm text-text-muted">Credentials: {data?.notes?.credentials_guide}</p>
+        <p className="mt-2 text-sm text-decanting">Band AI Desktop: {data?.notes?.band_ai_desktop}</p>
+        <p className="mt-2 text-sm text-decanting">Credentials: {data?.notes?.credentials_guide}</p>
       </section>
     </div>
   )
@@ -105,14 +105,14 @@ function IntegrationCard({
   details: string[]
 }) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-5">
+    <div className="panel p-5">
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="font-display text-xl">{title}</h2>
         <Badge tone={connected ? 'success' : configured ? 'warning' : 'danger'}>
           {connected ? 'Connected' : configured ? 'Configured · unreachable' : 'Not configured'}
         </Badge>
       </div>
-      <ul className="mt-4 space-y-2 text-sm text-text-muted">
+      <ul className="mt-4 space-y-2 text-sm text-decanting">
         {details.map((d) => (
           <li key={d}>{d}</li>
         ))}

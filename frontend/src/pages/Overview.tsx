@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import {
   Bar,
   BarChart,
@@ -17,7 +17,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 import { Badge } from '../components/ui/Badge'
 
-const CHART_COLORS = ['#76C7A5', '#C4A36A', '#4A8F72', '#A8B5A8', '#E07A6A']
+const CHART_COLORS = ['#C1A0AC', '#F0D9E4', '#806C79', '#4A3F4B', '#E08A8A']
 
 export function Overview() {
   const [data, setData] = useState<OverviewAnalytics | null>(null)
@@ -43,7 +43,7 @@ export function Overview() {
 
   if (loading) return <PageLoader label="Loading overview…" />
   if (error) return <p className="text-danger" role="alert">{error}</p>
-  if (!data) return <p className="text-text-muted">No analytics data returned.</p>
+  if (!data) return <p className="text-decanting">No analytics data returned.</p>
 
   const usefulness =
     data.recommendation_usefulness_rate == null
@@ -68,25 +68,25 @@ export function Overview() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-xl border border-border bg-surface p-4">
-            <p className="text-xs uppercase tracking-wide text-text-muted">{s.label}</p>
-            <p className="mt-2 font-display text-2xl font-semibold text-primary">{s.value}</p>
+          <div key={s.label} className="panel p-4">
+            <p className="text-xs uppercase tracking-wide text-decanting">{s.label}</p>
+            <p className="mt-2 font-display text-2xl font-semibold text-heather">{s.value}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="panel p-5">
           <h2 className="mb-4 font-display text-lg font-semibold">Memories by type</h2>
           {data.memories_by_type.length === 0 ? (
-            <p className="text-sm text-text-muted">No memory type data yet.</p>
+            <p className="text-sm text-decanting">No memory type data yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.memories_by_type}>
                   <CartesianGrid stroke="rgba(118,199,165,0.12)" vertical={false} />
-                  <XAxis dataKey="type" tick={{ fill: '#A8B5A8', fontSize: 12 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#A8B5A8', fontSize: 12 }} />
+                  <XAxis dataKey="type" tick={{ fill: '#C1A0AC', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#C1A0AC', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       background: '#10251D',
@@ -105,10 +105,10 @@ export function Overview() {
           )}
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="panel p-5">
           <h2 className="mb-4 font-display text-lg font-semibold">Memory growth</h2>
           {data.memory_growth.length === 0 ? (
-            <p className="text-sm text-text-muted">No growth timeline yet.</p>
+            <p className="text-sm text-decanting">No growth timeline yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -116,10 +116,10 @@ export function Overview() {
                   <CartesianGrid stroke="rgba(118,199,165,0.12)" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: '#A8B5A8', fontSize: 10 }}
+                    tick={{ fill: '#C1A0AC', fontSize: 10 }}
                     tickFormatter={(v: string) => new Date(v).toLocaleDateString()}
                   />
-                  <YAxis allowDecimals={false} tick={{ fill: '#A8B5A8', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#C1A0AC', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       background: '#10251D',
@@ -131,7 +131,7 @@ export function Overview() {
                   <Line
                     type="monotone"
                     dataKey="total"
-                    stroke="#76C7A5"
+                    stroke="#C1A0AC"
                     strokeWidth={2}
                     dot={false}
                   />
@@ -143,10 +143,10 @@ export function Overview() {
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="panel p-5">
           <h2 className="mb-4 font-display text-lg font-semibold">Recurring failures</h2>
           {data.recurring_failures.length === 0 ? (
-            <p className="text-sm text-text-muted">No recurring failure records.</p>
+            <p className="text-sm text-decanting">No recurring failure records.</p>
           ) : (
             <ul className="space-y-3">
               {data.recurring_failures.map((f) => (
@@ -155,7 +155,7 @@ export function Overview() {
                     <p className="text-sm font-medium">{f.title}</p>
                     {f.severity ? <Badge tone="warning">{f.severity}</Badge> : null}
                   </div>
-                  <p className="mt-1 text-xs text-text-muted">
+                  <p className="mt-1 text-xs text-decanting">
                     {[f.service, f.team, f.root_cause].filter(Boolean).join(' · ')}
                   </p>
                 </li>
@@ -164,16 +164,16 @@ export function Overview() {
           )}
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-5">
+        <div className="panel p-5">
           <h2 className="mb-4 font-display text-lg font-semibold">Recent audit</h2>
           {data.recent_audit.length === 0 ? (
-            <p className="text-sm text-text-muted">No audit events yet.</p>
+            <p className="text-sm text-decanting">No audit events yet.</p>
           ) : (
             <ul className="space-y-3">
               {data.recent_audit.map((a, i) => (
                 <li key={`${a.action}-${i}`} className="text-sm">
-                  <p className="font-medium text-primary">{a.action}</p>
-                  <p className="text-xs text-text-muted">
+                  <p className="font-medium text-heather">{a.action}</p>
+                  <p className="text-xs text-decanting">
                     {a.detail || a.entity_type || '—'} ·{' '}
                     {a.created_at ? new Date(a.created_at).toLocaleString() : ''}
                   </p>

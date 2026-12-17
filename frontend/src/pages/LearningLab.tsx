@@ -1,4 +1,14 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { AssessmentPanel } from '../components/AssessmentPanel'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -7,9 +17,11 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { Spinner } from '../components/ui/Spinner'
 import { api, ApiError } from '../lib/api'
 import { NEXORA_DEMO_PROPOSAL } from '../lib/constants'
+import { palette } from '../lib/design-tokens'
 import type { LearningLabResult } from '../lib/types'
 
 export function LearningLab() {
+  const reduce = useReducedMotion()
   const [title, setTitle] = useState<string>(NEXORA_DEMO_PROPOSAL.title)
   const [proposal, setProposal] = useState<string>(NEXORA_DEMO_PROPOSAL.proposal)
   const [service, setService] = useState<string>(NEXORA_DEMO_PROPOSAL.service)
@@ -22,8 +34,7 @@ export function LearningLab() {
     setLoading(true)
     setError(null)
     try {
-      const data = await api.learningLabCompare({ title, proposal, service })
-      setResult(data)
+      setResult(await api.learningLabCompare({ title, proposal, service }))
     } catch (err) {
       setError(err instanceof ApiError ? err.detail : 'Comparison failed')
     } finally {
@@ -35,14 +46,37 @@ export function LearningLab() {
   const local = result?.local
   const hindsight = result?.hindsight ?? result?.with_memory
 
+  const chartData = result
+    ? [
+        {
+          mode: 'None',
+          memories: result.delta.memories_none ?? 0,
+          evidence: result.delta.evidence_none ?? result.delta.evidence_without,
+          risks: result.delta.risks_none ?? result.delta.risks_without,
+        },
+        {
+          mode: 'Local',
+          memories: result.delta.memories_local ?? 0,
+          evidence: result.delta.evidence_local ?? 0,
+          risks: result.delta.risks_local ?? 0,
+        },
+        {
+          mode: 'Hindsight',
+          memories: result.delta.memories_hindsight ?? 0,
+          evidence: result.delta.evidence_hindsight ?? result.delta.evidence_with,
+          risks: result.delta.risks_hindsight ?? result.delta.risks_with,
+        },
+      ]
+    : []
+
   return (
     <div className="space-y-8">
       <PageHeader
         title="Learning Lab"
-        description="Fair comparison: identical proposal and Groq model config across no historical memory, local SQLite memory only, and Hindsight-powered memory."
+        description="Hackathon highlight: identical proposal and Groq configuration across no historical memory, local SQLite only, and Hindsight-powered memory. Counts come from live API responses — not decorative."
       />
 
-      <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-5">
+      <form onSubmit={onSubmit} className="panel space-y-4 p-5">
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <Label htmlFor="lab-title">Title</Label>
@@ -50,7 +84,12 @@ export function LearningLab() {
           </div>
           <div>
             <Label htmlFor="lab-service">Service</Label>
-            <Input id="lab-service" value={service} onChange={(e) => setService(e.target.value)} required />
+            <Input
+              id="lab-service"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+              required
+            />
           </div>
         </div>
         <div>
@@ -71,56 +110,107 @@ export function LearningLab() {
       </form>
 
       {result ? (
-        <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <Metric label="Evidence (none)" value={String(result.delta.evidence_none ?? result.delta.evidence_without)} />
-            <Metric label="Evidence (local)" value={String(result.delta.evidence_local ?? '—')} />
-            <Metric label="Evidence (hindsight)" value={String(result.delta.evidence_hindsight ?? result.delta.evidence_with)} />
-            <Metric label="Memories (none)" value={String(result.delta.memories_none ?? 0)} />
-            <Metric label="Memories (local)" value={String(result.delta.memories_local ?? 0)} />
-            <Metric label="Memories (hindsight)" value={String(result.delta.memories_hindsight ?? 0)} />
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="space-y-8"
+        >
+          <div className="panel p-5">
+            <h2 className="font-display text-2xl text-heather">Comparison metrics</h2>
+            <p className="mt-1 text-sm text-decanting">
+              Higher memory counts do not imply higher accuracy unless evaluation supports it.
+            </p>
+            <div className="mt-6 h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={chartData}>
+                  <CartesianGrid stroke="rgba(128,108,121,0.25)" vertical={false} />
+                  <XAxis dataKey="mode" stroke={palette.decanting} tick={{ fill: palette.decanting }} />
+                  <YAxis stroke={palette.decanting} tick={{ fill: palette.decanting }} />
+                  <Tooltip
+                    contentStyle={{
+                      background: palette.backInBlack,
+                      border: `1px solid ${palette.moonscape}`,
+                      borderRadius: 8,
+                      color: palette.mountainHeather,
+                    }}
+                  />
+                  <Bar dataKey="memories" fill={palette.moonscape} name="Memories" radius={4} />
+                  <Bar dataKey="evidence" fill={palette.decanting} name="Evidence" radius={4} />
+                  <Bar dataKey="risks" fill={palette.mountainHeather} name="Risks" radius={4} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
-          <p className="text-sm text-text-muted">{result.note}</p>
+
           <div className="grid gap-6 xl:grid-cols-3">
-            <section className="space-y-3">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl">No historical memory</h2>
-                <Badge tone="warning">none</Badge>
-              </div>
-              {none ? <AssessmentPanel result={none} title="General practice only" /> : null}
-            </section>
-            <section className="space-y-3">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl">Local memory only</h2>
-                <Badge tone="muted">SQLite</Badge>
-              </div>
-              {local ? (
-                <AssessmentPanel result={local} title="Local organizational provenance" />
-              ) : (
-                <p className="text-sm text-text-muted">Local mode unavailable in this response.</p>
-              )}
-            </section>
-            <section className="space-y-3">
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl">Hindsight memory</h2>
-                <Badge tone="success">RECALL / REFLECT</Badge>
-              </div>
-              {hindsight ? (
-                <AssessmentPanel result={hindsight} title="Hindsight-powered organizational memory" />
-              ) : null}
-            </section>
+            <ModeColumn
+              title="No historical memory"
+              badge="none"
+              tone="warning"
+              delay={0}
+              panel={none ? <AssessmentPanel result={none} title="General practice only" /> : null}
+            />
+            <ModeColumn
+              title="Local memory only"
+              badge="SQLite"
+              tone="muted"
+              delay={0.08}
+              panel={
+                local ? (
+                  <AssessmentPanel result={local} title="Local organizational provenance" />
+                ) : (
+                  <p className="text-sm text-decanting">Local mode unavailable in this response.</p>
+                )
+              }
+            />
+            <ModeColumn
+              title="Hindsight-powered"
+              badge="RECALL / REFLECT"
+              tone="success"
+              delay={0.16}
+              panel={
+                hindsight ? (
+                  <AssessmentPanel
+                    result={hindsight}
+                    title="Hindsight-powered organizational memory"
+                  />
+                ) : null
+              }
+            />
           </div>
-        </div>
+          <p className="text-sm text-decanting">{result.note}</p>
+        </motion.div>
       ) : null}
     </div>
   )
 }
 
-function Metric({ label, value }: { label: string; value: string }) {
+function ModeColumn({
+  title,
+  badge,
+  tone,
+  delay,
+  panel,
+}: {
+  title: string
+  badge: string
+  tone: string
+  delay: number
+  panel: ReactNode
+}) {
+  const reduce = useReducedMotion()
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
-      <p className="text-xs uppercase tracking-wide text-text-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl text-wine">{value}</p>
-    </div>
+    <motion.section
+      initial={reduce ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay }}
+      className="space-y-3"
+    >
+      <div className="flex items-center gap-2">
+        <h2 className="font-display text-xl text-heather">{title}</h2>
+        <Badge tone={tone}>{badge}</Badge>
+      </div>
+      {panel}
+    </motion.section>
   )
 }

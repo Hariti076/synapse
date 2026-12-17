@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -37,14 +37,14 @@ export function SignIn() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg px-4">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8">
-        <Link to="/" className="font-display text-2xl font-semibold text-primary">
+      <div className="w-full max-w-md panel p-8">
+        <Link to="/" className="font-display text-2xl font-semibold text-heather">
           SYNAPSE
         </Link>
         <h1 className="mt-6 font-display text-3xl font-semibold">Sign in</h1>
-        <p className="mt-2 text-sm text-text-muted">
+        <p className="mt-2 text-sm text-decanting">
           Demo: {DEMO_CREDENTIALS.email} / org slug{' '}
-          <span className="text-accent">{DEMO_CREDENTIALS.organization_slug}</span>
+          <span className="text-heather">{DEMO_CREDENTIALS.organization_slug}</span>
         </p>
 
         <form className="mt-8 space-y-4" onSubmit={onSubmit}>
@@ -86,9 +86,9 @@ export function SignIn() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-text-muted">
+        <p className="mt-6 text-center text-sm text-decanting">
           No account?{' '}
-          <Link to="/signup" className="text-primary hover:underline">
+          <Link to="/signup" className="text-heather hover:underline">
             Sign up
           </Link>
         </p>

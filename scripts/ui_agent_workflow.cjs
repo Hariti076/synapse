@@ -31,14 +31,14 @@ const path = require('path');
 
   await step('agent_console_visible', async () => {
     await page.goto('http://127.0.0.1:5173/app', { waitUntil: 'networkidle' });
-    await page.getByText(/Assign mission/i).waitFor({ timeout: 15000 });
+    await page.getByText('Assign mission', { exact: true }).waitFor({ timeout: 15000 });
     await page.getByText(/DEMO EVENT SIMULATOR/i).waitFor();
   });
 
   await step('run_mission', async () => {
-    await page.getByLabel(/^Title$/i).fill('UI workflow: concurrency risk');
+    await page.locator('form input').first().fill('UI workflow: concurrency risk');
     await page
-      .getByLabel(/Mission \(natural language\)/i)
+      .locator('form textarea')
       .fill(
         'Assess Payment API concurrency increase without pool changes. Recall org memory and request human approval.',
       );

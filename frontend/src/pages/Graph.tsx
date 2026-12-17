@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+﻿import { useEffect, useMemo, useState } from 'react'
 import ReactFlow, {
   Background,
   Controls,
@@ -14,11 +14,11 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 
 const TYPE_COLORS: Record<string, string> = {
-  service: '#76C7A5',
-  incident: '#E07A6A',
-  team: '#C4A36A',
-  memory: '#4A8F72',
-  root_cause: '#A8B5A8',
+  service: '#C1A0AC',
+  incident: '#E08A8A',
+  team: '#F0D9E4',
+  memory: '#806C79',
+  root_cause: '#4A3F4B',
 }
 
 function layoutNodes(raw: GraphData['nodes']): Node[] {
@@ -38,9 +38,9 @@ function layoutNodes(raw: GraphData['nodes']): Node[] {
         position: { x: col * 260 + 40, y: row * 110 + 40 },
         data: { label: n.data?.label || n.id },
         style: {
-          background: '#10251D',
-          border: `1px solid ${TYPE_COLORS[type] || '#76C7A5'}`,
-          color: '#F8F6EF',
+          background: '#1E1A28',
+          border: `1px solid ${TYPE_COLORS[type] || '#C1A0AC'}`,
+          color: '#F0D9E4',
           borderRadius: 10,
           padding: 10,
           fontSize: 12,
@@ -83,9 +83,9 @@ export function Graph() {
         target: e.target,
         label: e.label || e.data?.relation,
         animated: false,
-        style: { stroke: 'rgba(118,199,165,0.45)' },
-        labelStyle: { fill: '#A8B5A8', fontSize: 10 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: '#76C7A5' },
+        style: { stroke: 'rgba(193,160,172,0.5)' },
+        labelStyle: { fill: '#C1A0AC', fontSize: 10 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#C1A0AC' },
       })),
     [data],
   )
@@ -99,19 +99,19 @@ export function Graph() {
         title="Knowledge Graph"
         description="Services, teams, incidents, and causal links from organizational memory — positions are layout-only."
       />
-      <div className="h-[70vh] overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="h-[70vh] overflow-hidden panel">
         {nodes.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-sm text-text-muted">
+          <div className="flex h-full items-center justify-center text-sm text-decanting">
             No graph nodes returned from the API.
           </div>
         ) : (
           <ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}>
-            <Background color="rgba(118,199,165,0.15)" gap={24} />
+            <Background color="rgba(128,108,121,0.2)" gap={24} />
             <Controls />
             <MiniMap
-              nodeColor="#163029"
-              maskColor="rgba(8,23,18,0.7)"
-              style={{ background: '#081712' }}
+              nodeColor="#4A3F4B"
+              maskColor="rgba(22,19,31,0.75)"
+              style={{ background: '#16131F' }}
             />
           </ReactFlow>
         )}

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -38,12 +38,12 @@ export function SignUp() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-8">
-        <Link to="/" className="font-display text-2xl font-semibold text-primary">
+      <div className="w-full max-w-md panel p-8">
+        <Link to="/" className="font-display text-2xl font-semibold text-heather">
           SYNAPSE
         </Link>
         <h1 className="mt-6 font-display text-3xl font-semibold">Create account</h1>
-        <p className="mt-2 text-sm text-text-muted">
+        <p className="mt-2 text-sm text-decanting">
           Creates a new organization and admin-capable engineer account.
         </p>
 
@@ -118,9 +118,9 @@ export function SignUp() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-text-muted">
+        <p className="mt-6 text-center text-sm text-decanting">
           Already have an account?{' '}
-          <Link to="/signin" className="text-primary hover:underline">
+          <Link to="/signin" className="text-heather hover:underline">
             Sign in
           </Link>
         </p>

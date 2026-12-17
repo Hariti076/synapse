@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { AssessmentPanel } from '../components/AssessmentPanel'
 import { Button } from '../components/ui/Button'
 import { Input, Label, Textarea } from '../components/ui/Input'
@@ -46,7 +46,7 @@ export function Incidents() {
 
       <form
         onSubmit={onSubmit}
-        className="mb-8 space-y-4 rounded-xl border border-border bg-surface p-5"
+        className="mb-8 space-y-4 panel p-5"
       >
         <div>
           <Label htmlFor="inc-title">Incident title</Label>
@@ -70,7 +70,7 @@ export function Incidents() {
             onChange={(e) => setDescription(e.target.value)}
           />
         </div>
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+        <label className="flex items-center gap-2 text-sm text-decanting">
           <input
             type="checkbox"
             checked={memoryEnabled}

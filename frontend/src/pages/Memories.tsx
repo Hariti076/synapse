@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+﻿import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { api, ApiError } from '../lib/api'
 import type { Memory } from '../lib/types'
 import { PageHeader } from '../components/ui/PageHeader'
@@ -123,7 +123,7 @@ export function Memories() {
       {showForm ? (
         <form
           onSubmit={onCreate}
-          className="mb-8 grid gap-3 rounded-xl border border-border bg-surface p-5 md:grid-cols-2"
+          className="mb-8 grid gap-3 panel p-5 md:grid-cols-2"
         >
           <div className="md:col-span-2">
             <Label htmlFor="m-title">Title</Label>
@@ -189,7 +189,7 @@ export function Memories() {
               <option value="low">Low</option>
             </Select>
           </div>
-          <label className="flex items-center gap-2 text-sm text-text-muted md:col-span-2">
+          <label className="flex items-center gap-2 text-sm text-decanting md:col-span-2">
             <input
               type="checkbox"
               checked={form.retain_to_hindsight}
@@ -215,11 +215,11 @@ export function Memories() {
       {loading ? (
         <PageLoader label="Loading memories…" />
       ) : memories.length === 0 ? (
-        <p className="text-text-muted">No memories match these filters.</p>
+        <p className="text-decanting">No memories match these filters.</p>
       ) : (
         <ul className="space-y-3">
           {memories.map((m) => (
-            <li key={m.id} className="rounded-xl border border-border bg-surface p-5">
+            <li key={m.id} className="panel p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h2 className="font-display text-lg font-semibold">{m.title}</h2>
                 <div className="flex flex-wrap gap-2">
@@ -232,8 +232,8 @@ export function Memories() {
                   )}
                 </div>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-text-muted">{m.content}</p>
-              <p className="mt-3 text-xs text-text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-decanting">{m.content}</p>
+              <p className="mt-3 text-xs text-decanting">
                 {[m.service, m.team, m.severity, m.source_ref]
                   .filter(Boolean)
                   .join(' · ')}

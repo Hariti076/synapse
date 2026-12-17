@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Badge, claimTone } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Input, Label } from '../components/ui/Input'
@@ -42,7 +42,7 @@ export function Handover() {
 
       <form
         onSubmit={onSubmit}
-        className="mb-8 grid gap-4 rounded-xl border border-border bg-surface p-5 md:grid-cols-3"
+        className="mb-8 grid gap-4 panel p-5 md:grid-cols-3"
       >
         <div>
           <Label htmlFor="ho-role">Role</Label>
@@ -76,23 +76,23 @@ export function Handover() {
 
       {result ? (
         <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-surface p-5">
+          <div className="panel p-5">
             <h2 className="font-display text-xl font-semibold">
               Handover · {result.role} / {result.team}
             </h2>
-            <p className="mt-1 text-xs text-accent">{result.disclaimer}</p>
+            <p className="mt-1 text-xs text-heather">{result.disclaimer}</p>
             {result.hindsight_error ? (
               <p className="mt-2 text-xs text-danger">Hindsight: {result.hindsight_error}</p>
             ) : null}
-            <pre className="mt-4 whitespace-pre-wrap font-body text-sm leading-relaxed text-text-muted">
+            <pre className="mt-4 whitespace-pre-wrap font-body text-sm leading-relaxed text-decanting">
               {result.narrative}
             </pre>
           </div>
 
           {result.hindsight_reflect ? (
             <div className="rounded-xl border border-accent/25 bg-surface p-5">
-              <h3 className="font-display text-lg font-semibold text-accent">Hindsight reflect</h3>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-text-muted">
+              <h3 className="font-display text-lg font-semibold text-heather">Hindsight reflect</h3>
+              <p className="mt-2 whitespace-pre-wrap text-sm text-decanting">
                 {result.hindsight_reflect}
               </p>
             </div>
@@ -102,14 +102,14 @@ export function Handover() {
             <h3 className="mb-3 font-display text-lg font-semibold">Evidence cited</h3>
             <ul className="space-y-3">
               {result.evidence.map((e) => (
-                <li key={e.id} className="rounded-xl border border-border bg-surface p-4">
+                <li key={e.id} className="panel p-4">
                   <div className="mb-2 flex flex-wrap gap-2">
                     <Badge tone="primary">{e.type}</Badge>
                     <Badge tone={claimTone(e.verification_status)}>{e.verification_status}</Badge>
                   </div>
                   <p className="font-medium">{e.title}</p>
-                  <p className="mt-1 text-sm text-text-muted">{e.excerpt}</p>
-                  <p className="mt-2 text-xs text-text-muted">
+                  <p className="mt-1 text-sm text-decanting">{e.excerpt}</p>
+                  <p className="mt-2 text-xs text-decanting">
                     {[e.service, e.source_ref || e.id].filter(Boolean).join(' · ')}
                   </p>
                 </li>
