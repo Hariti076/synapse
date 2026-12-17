@@ -8,6 +8,7 @@ import { Incidents } from './pages/Incidents'
 import { Landing } from './pages/Landing'
 import { LearningLab } from './pages/LearningLab'
 import { Memories } from './pages/Memories'
+import { AgentConsole } from './pages/AgentConsole'
 import { Overview } from './pages/Overview'
 import { Preflight } from './pages/Preflight'
 import { Settings } from './pages/Settings'
@@ -30,7 +31,8 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Overview />} />
+            <Route index element={<AgentConsole />} />
+            <Route path="overview" element={<Overview />} />
             <Route path="memories" element={<Memories />} />
             <Route path="incidents" element={<Incidents />} />
             <Route path="preflight" element={<Preflight />} />

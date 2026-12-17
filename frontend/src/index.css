@@ -1,18 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #081712;
-  --surface: #10251d;
-  --surface-elevated: #163029;
-  --primary: #76c7a5;
-  --primary-muted: #4a8f72;
-  --text: #f8f6ef;
-  --text-muted: #a8b5a8;
-  --accent: #c4a36a;
-  --border: rgba(118, 199, 165, 0.18);
-  --danger: #e07a6a;
-  --warning: #c4a36a;
-  --success: #76c7a5;
+  /* Reference palette: Black / Plum / Wine / Mist / White */
+  --black: #0c0c14;
+  --plum: #44142c;
+  --wine: #642444;
+  --mist: #e4e4ec;
+  --white: #ffffff;
+
+  --bg: #0c0c14;
+  --surface: #16121c;
+  --surface-elevated: #1e1624;
+  --primary: #642444;
+  --primary-muted: #44142c;
+  --text: #ffffff;
+  --text-muted: #a8a8b8;
+  --accent: #e4e4ec;
+  --border: rgba(228, 228, 236, 0.14);
+  --danger: #c45a6a;
+  --warning: #c4a06a;
+  --success: #6a9e86;
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Sora", sans-serif;
 }
@@ -30,6 +37,11 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
+  --color-black: var(--black);
+  --color-plum: var(--plum);
+  --color-wine: var(--wine);
+  --color-mist: var(--mist);
+  --color-white: var(--white);
   --font-family-display: var(--font-display);
   --font-family-body: var(--font-body);
 }

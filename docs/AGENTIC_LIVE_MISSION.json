@@ -1,0 +1,28 @@
+{
+    "elapsed_sec":  6.4,
+    "id":  "6cd2f27a-d914-4808-9d85-a4371c9fa528",
+    "status":  "awaiting_approval",
+    "risk_level":  "unknown",
+    "tool_call_count":  2,
+    "round_count":  3,
+    "tools_selected":  [
+                           "hindsight_recall",
+                           "request_human_approval"
+                       ],
+    "memory_count":  30,
+    "event_types":  [
+                        "status",
+                        "tool_call",
+                        "tool_result",
+                        "memory_hit",
+                        "approval",
+                        "recommendation"
+                    ],
+    "tool_events":  [
+                        "hindsight_recall",
+                        "request_human_approval"
+                    ],
+    "approval_status":  "pending_human_approval",
+    "summary_preview":  "{\n  \"summary\": \"Increasing Payment API concurrency without updating connection pool limits poses a high risk of database connection pool exhaustion, as evidenced by a recent outage (INC-2025-0142). Historical incidents demonstrate that concurrent load testing gates, connection lifecycle management, ",
+    "error_message":  null
+}

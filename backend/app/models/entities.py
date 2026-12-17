@@ -204,3 +204,91 @@ class EvaluationRun(Base):
     latency_ms = Column(Integer, default=0)
     score = Column(Float, default=0.0)
     created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class AgentMission(Base):
+    """Goal-driven investigation mission for the agentic runtime."""
+
+    __tablename__ = "agent_missions"
+
+    id = Column(String(36), primary_key=True, default=new_id)
+    organization_id = Column(ForeignKey("organizations.id"), index=True, nullable=False)
+    created_by = Column(String(36), nullable=True)
+    title = Column(String(300), nullable=False)
+    mission = Column(Text, nullable=False)
+    mission_type = Column(String(50), default="investigation")  # investigation|deployment|ci_failure|learning
+    service = Column(String(150), nullable=True, index=True)
+    status = Column(String(50), default="queued", index=True)
+    # queued|planning|investigating|awaiting_approval|completed|failed|cancelled
+    agent_status = Column(String(80), default="idle")
+    memory_enabled = Column(Boolean, default=True)
+    trigger_source = Column(String(50), default="manual")  # manual|webhook|simulator|learning
+    trigger_event_id = Column(String(36), nullable=True)
+    assessment_id = Column(ForeignKey("decision_assessments.id"), nullable=True)
+    risk_level = Column(String(50), default="unknown")
+    summary = Column(Text, default="")
+    recommendation_json = Column(Text, default="{}")
+    evidence_json = Column(Text, default="[]")
+    risks_json = Column(Text, default="[]")
+    tools_selected_json = Column(Text, default="[]")
+    memories_json = Column(Text, default="[]")
+    approval_status = Column(String(50), default="pending_human_approval")
+    learning_outcome_json = Column(Text, nullable=True)
+    error_message = Column(Text, nullable=True)
+    latency_ms = Column(Integer, nullable=True)
+    tool_call_count = Column(Integer, default=0)
+    round_count = Column(Integer, default=0)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+    updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+    completed_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class MissionEvent(Base):
+    """Observable execution events for a mission (tool calls, status, evidence)."""
+
+    __tablename__ = "mission_events"
+
+    id = Column(String(36), primary_key=True, default=new_id)
+    organization_id = Column(ForeignKey("organizations.id"), index=True, nullable=False)
+    mission_id = Column(ForeignKey("agent_missions.id"), index=True, nullable=False)
+    sequence = Column(Integer, default=0)
+    event_type = Column(String(80), index=True, nullable=False)
+    # status|tool_call|tool_result|memory_hit|evidence|risk|approval|learning|error|recommendation
+    tool_name = Column(String(100), nullable=True)
+    detail = Column(Text, default="")
+    payload_json = Column(Text, default="{}")
+    success = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class AgentNotification(Base):
+    __tablename__ = "agent_notifications"
+
+    id = Column(String(36), primary_key=True, default=new_id)
+    organization_id = Column(ForeignKey("organizations.id"), index=True, nullable=False)
+    user_id = Column(String(36), nullable=True, index=True)
+    mission_id = Column(ForeignKey("agent_missions.id"), nullable=True, index=True)
+    title = Column(String(300), nullable=False)
+    body = Column(Text, default="")
+    severity = Column(String(50), default="info")
+    read = Column(Boolean, default=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow)
+
+
+class WebhookDelivery(Base):
+    """Idempotent webhook intake for deployment / CI events."""
+
+    __tablename__ = "webhook_deliveries"
+    __table_args__ = (
+        UniqueConstraint("organization_id", "idempotency_key", name="uq_org_webhook_idempotency"),
+    )
+
+    id = Column(String(36), primary_key=True, default=new_id)
+    organization_id = Column(ForeignKey("organizations.id"), index=True, nullable=False)
+    idempotency_key = Column(String(200), nullable=False, index=True)
+    event_type = Column(String(80), nullable=False)  # deployment_proposal|ci_failure
+    payload_json = Column(Text, default="{}")
+    signature_valid = Column(Boolean, default=False)
+    mission_id = Column(ForeignKey("agent_missions.id"), nullable=True)
+    status = Column(String(50), default="received")
+    created_at = Column(DateTime(timezone=True), default=utcnow)

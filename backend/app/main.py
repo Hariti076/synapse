@@ -12,7 +12,9 @@ from app.api import (
     routes_graph,
     routes_handover,
     routes_memories,
+    routes_missions,
     routes_settings,
+    routes_webhooks,
 )
 from app.core.config import get_settings
 from app.db import Base, SessionLocal, engine
@@ -56,6 +58,8 @@ app.add_middleware(
 app.include_router(routes_auth.router, prefix="/api")
 app.include_router(routes_memories.router, prefix="/api")
 app.include_router(routes_agent.router, prefix="/api")
+app.include_router(routes_missions.router, prefix="/api")
+app.include_router(routes_webhooks.router, prefix="/api")
 app.include_router(routes_analytics.router, prefix="/api")
 app.include_router(routes_graph.router, prefix="/api")
 app.include_router(routes_handover.router, prefix="/api")

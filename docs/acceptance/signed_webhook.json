@@ -1,0 +1,14 @@
+﻿{
+    "first_status":  "accepted",
+    "mission_id":  "9775a76e-3338-47ed-a799-e1828364288f",
+    "mission_status":  "completed",
+    "risk_level":  "high",
+    "approval":  "pending_human_approval",
+    "execution_blocked":  true,
+    "duplicate_status":  "duplicate",
+    "duplicate_same_mission":  true,
+    "bad_signature_http":  401,
+    "pass_signed":  true,
+    "pass_idempotent":  true,
+    "pass_auth":  true
+}

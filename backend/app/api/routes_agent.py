@@ -290,27 +290,63 @@ def learning_lab_compare(
     user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> dict[str, Any]:
+    """Fair three-mode comparison: same proposal + same Groq model config.
+
+    Modes: none (no historical memory), local (SQLite only), hindsight (Hindsight + sparse local).
+    """
     agent = get_agent_service()
     local = _local_memories(db, user.organization_id, payload.service)
-    with_memory = agent.analyze_proposal(
+    none_mode = agent.analyze_proposal(
         title=payload.title,
         proposal=payload.proposal,
         service=payload.service,
-        memory_enabled=True,
-        local_fallback_memories=local,
-    )
-    without_memory = agent.analyze_proposal(
-        title=payload.title,
-        proposal=payload.proposal,
-        service=payload.service,
-        memory_enabled=False,
+        memory_mode="none",
         local_fallback_memories=[],
     )
+    local_mode = agent.analyze_proposal(
+        title=payload.title,
+        proposal=payload.proposal,
+        service=payload.service,
+        memory_mode="local",
+        local_fallback_memories=local,
+    )
+    hindsight_mode = agent.analyze_proposal(
+        title=payload.title,
+        proposal=payload.proposal,
+        service=payload.service,
+        memory_mode="hindsight",
+        local_fallback_memories=local,
+    )
+    # Backward-compatible aliases
+    with_memory = hindsight_mode
+    without_memory = none_mode
     return {
         "proposal": payload.model_dump(),
+        "model": {
+            "provider": "groq",
+            "same_proposal": True,
+            "same_model_config": True,
+            "modes": ["none", "local", "hindsight"],
+        },
+        "none": none_mode,
+        "local": local_mode,
+        "hindsight": hindsight_mode,
         "with_memory": with_memory,
         "without_memory": without_memory,
         "delta": {
+            "risks_none": len(none_mode.get("risks") or []),
+            "risks_local": len(local_mode.get("risks") or []),
+            "risks_hindsight": len(hindsight_mode.get("risks") or []),
+            "evidence_none": len(none_mode.get("evidence") or []),
+            "evidence_local": len(local_mode.get("evidence") or []),
+            "evidence_hindsight": len(hindsight_mode.get("evidence") or []),
+            "memories_none": len(none_mode.get("retrieved_memories") or []),
+            "memories_local": len(local_mode.get("retrieved_memories") or []),
+            "memories_hindsight": len(hindsight_mode.get("retrieved_memories") or []),
+            "latency_ms_none": none_mode.get("latency_ms"),
+            "latency_ms_local": local_mode.get("latency_ms"),
+            "latency_ms_hindsight": hindsight_mode.get("latency_ms"),
+            # legacy keys
             "risks_with": len(with_memory.get("risks") or []),
             "risks_without": len(without_memory.get("risks") or []),
             "evidence_with": len(with_memory.get("evidence") or []),
@@ -318,5 +354,8 @@ def learning_lab_compare(
             "latency_ms_with": with_memory.get("latency_ms"),
             "latency_ms_without": without_memory.get("latency_ms"),
         },
-        "note": "Same LLM path compared with Hindsight memory enabled vs disabled.",
+        "note": (
+            "Fair comparison: identical proposal and Groq configuration across "
+            "no historical memory, local SQLite memory only, and Hindsight-powered memory."
+        ),
     }

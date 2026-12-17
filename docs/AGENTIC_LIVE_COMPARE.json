@@ -1,0 +1,40 @@
+{
+    "simulator":  {
+                      "label":  "DEMO EVENT SIMULATOR",
+                      "status":  "completed",
+                      "mission_id":  "72cfe2a2-bc11-414e-814f-e0881f2c4c05",
+                      "risk":  "unknown",
+                      "tools":  [
+                                    "hindsight_recall",
+                                    "generate_preventive_checklist",
+                                    "search_historical_incidents"
+                                ]
+                  },
+    "learning":  {
+                     "hindsight_error":  null,
+                     "mission_id":  "6cd2f27a-d914-4808-9d85-a4371c9fa528",
+                     "retained":  true,
+                     "memory_id":  "d27df13a-5f48-4939-963a-c25f05d8a80e"
+                 },
+    "memory_on":  {
+                      "risk":  "high",
+                      "tools":  [
+                                    "search_historical_incidents",
+                                    "hindsight_recall"
+                                ],
+                      "evidence":  5,
+                      "id":  "63108a3a-a5ce-42a7-9542-a5a50c5e10dd",
+                      "memories":  30
+                  },
+    "memory_off":  {
+                       "risk":  "high",
+                       "tools":  [
+                                     "search_historical_incidents",
+                                     "retrieve_deployment_failures",
+                                     "request_human_approval"
+                                 ],
+                       "evidence":  6,
+                       "id":  "124a9792-0197-432b-b593-acf8706b06f3",
+                       "memories":  5
+                   }
+}

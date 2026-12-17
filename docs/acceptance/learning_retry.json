@@ -1,0 +1,15 @@
+{
+    "retained":  false,
+    "hindsight_error":  "retain_failed: Timeout context manager should be used inside a task",
+    "memory_id":  "72367140-8b8d-4cc4-9dff-34bb8f42e14d",
+    "marker":  "ACCEPTANCE-RETRY-286b2d91",
+    "post_id":  "11fd8684-7663-49a4-a16f-9ce4ec7f544d",
+    "post_tools":  [
+                       "hindsight_recall",
+                       "hindsight_reflect",
+                       "search_historical_incidents"
+                   ],
+    "post_memories":  0,
+    "marker_or_learning_cited":  true,
+    "post_summary":  "No verified learning or historical incidents were found regarding Payment API concurrency and marker ACCEPTANCE-RETRY-286b2d91.\r\n"
+}

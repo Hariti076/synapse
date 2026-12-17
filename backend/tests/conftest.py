@@ -18,6 +18,10 @@ os.environ["HINDSIGHT_API_KEY"] = ""
 os.environ["HINDSIGHT_SEED_ON_STARTUP"] = "false"
 os.environ["HINDSIGHT_AUTO_CREATE_BANK"] = "false"
 os.environ["GROQ_API_KEY"] = ""
+os.environ["SYNAPSE_WEBHOOK_SECRET"] = "test-webhook-secret"
+os.environ["SYNAPSE_WEBHOOK_REQUIRE_AUTH"] = "true"
+os.environ["SYNAPSE_AGENT_MAX_ROUNDS"] = "6"
+os.environ["SYNAPSE_AGENT_MAX_TOOL_CALLS"] = "12"
 
 from app.core.config import get_settings
 

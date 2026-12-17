@@ -1,0 +1,25 @@
+﻿{
+    "marker":  "ACCEPTANCE-LEARN-ff016dce",
+    "pre_mission":  "b95abc9d-9a2d-47be-a9e5-f0c59e914aa5",
+    "post_mission":  "9a79a920-e90c-42a5-84b0-4ec194fb1a9e",
+    "retained":  false,
+    "memory_id":  "4a8a015b-6bd3-4c9d-9113-5026c80471f2",
+    "pre_tools":  [
+                      "search_historical_incidents",
+                      "retrieve_solutions",
+                      "request_human_approval"
+                  ],
+    "post_tools":  [
+                       "hindsight_recall",
+                       "search_historical_incidents",
+                       "retrieve_solutions",
+                       "analyze_proposed_changes"
+                   ],
+    "pre_memories":  0,
+    "post_memories":  0,
+    "pre_risk":  "unknown",
+    "post_risk":  "unknown",
+    "marker_in_post":  true,
+    "pass_retain":  false,
+    "pass_influence":  false
+}

@@ -22,7 +22,7 @@ def test_preflight_detects_pool_risk(client, auth_headers):
     assert len(body.get("evidence") or []) >= 1 or len(body.get("risks") or []) >= 1
 
 
-def test_learning_lab_memory_on_vs_off(client, auth_headers):
+def test_learning_lab_three_mode_compare(client, auth_headers):
     res = client.post(
         "/api/learning-lab/compare",
         headers=auth_headers,
@@ -34,10 +34,16 @@ def test_learning_lab_memory_on_vs_off(client, auth_headers):
     )
     assert res.status_code == 200, res.text
     body = res.json()
+    assert "none" in body and "local" in body and "hindsight" in body
+    assert body["none"]["memory_mode"] == "none"
+    assert body["local"]["memory_mode"] == "local"
+    assert body["hindsight"]["memory_mode"] == "hindsight"
+    assert body["none"]["memory_enabled"] is False
+    assert body["hindsight"]["memory_enabled"] is True
+    # Backward-compatible aliases
     assert "with_memory" in body and "without_memory" in body
-    assert body["with_memory"]["memory_enabled"] is True
-    assert body["without_memory"]["memory_enabled"] is False
-    # Memory-on should surface more organizational evidence than memory-off
+    # Local should carry org provenance; none should not rely on retrieved org memories
+    assert body["delta"]["memories_local"] >= body["delta"]["memories_none"]
     assert body["delta"]["evidence_with"] >= body["delta"]["evidence_without"]
 
 

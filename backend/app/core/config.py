@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     hindsight_auto_create_bank: bool = True
     hindsight_seed_on_startup: bool = True
 
+    # Agentic runtime
+    synapse_agent_max_rounds: int = 8
+    synapse_agent_max_tool_calls: int = 16
+    synapse_webhook_secret: str = "dev-webhook-secret-change-me"
+    synapse_webhook_require_auth: bool = True
+
     @property
     def cors_origins(self) -> List[str]:
         return [o.strip() for o in self.synapse_cors_origins.split(",") if o.strip()]

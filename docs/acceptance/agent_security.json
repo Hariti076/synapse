@@ -1,0 +1,42 @@
+﻿{
+    "tools_available":  [
+                            "hindsight_retain",
+                            "hindsight_recall",
+                            "hindsight_reflect",
+                            "search_historical_incidents",
+                            "retrieve_deployment_failures",
+                            "retrieve_solutions",
+                            "analyze_proposed_changes",
+                            "generate_preventive_checklist",
+                            "request_human_approval"
+                        ],
+    "tools_selected":  [
+                           "search_historical_incidents",
+                           "hindsight_recall",
+                           "hindsight_reflect",
+                           "retrieve_deployment_failures"
+                       ],
+    "tool_events":  [
+                        "search_historical_incidents",
+                        "hindsight_recall",
+                        "hindsight_recall",
+                        "hindsight_reflect",
+                        "retrieve_deployment_failures"
+                    ],
+    "event_types":  [
+                        "status",
+                        "tool_call",
+                        "tool_result",
+                        "recommendation"
+                    ],
+    "human_approval_required":  true,
+    "execution_blocked":  true,
+    "approval_status":  "pending_human_approval",
+    "round_count":  6,
+    "tool_call_count":  5,
+    "max_rounds_respected":  true,
+    "max_tools_respected":  true,
+    "pass_tools":  true,
+    "pass_approval":  true,
+    "pass_limits":  true
+}

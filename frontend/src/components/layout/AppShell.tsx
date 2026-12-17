@@ -20,8 +20,9 @@ import { cn } from '../../lib/cn'
 import { Button } from '../ui/Button'
 
 const icons: Record<string, ReactNode> = {
-  '/app': <LayoutDashboard size={18} />,
-  '/app/memories': <Brain size={18} />,
+  '/app': <Brain size={18} />,
+  '/app/overview': <LayoutDashboard size={18} />,
+  '/app/memories': <BookOpen size={18} />,
   '/app/incidents': <ShieldAlert size={18} />,
   '/app/preflight': <Activity size={18} />,
   '/app/graph': <GitBranch size={18} />,

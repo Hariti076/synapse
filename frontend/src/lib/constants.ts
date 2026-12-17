@@ -17,7 +17,8 @@ export const NEXORA_DEMO_PROPOSAL = {
 } as const
 
 export const NAV_ITEMS = [
-  { to: '/app', label: 'Overview', end: true },
+  { to: '/app', label: 'Agent Console', end: true },
+  { to: '/app/overview', label: 'Overview' },
   { to: '/app/memories', label: 'Memory Vault' },
   { to: '/app/incidents', label: 'Incident Intelligence' },
   { to: '/app/preflight', label: 'Decision Preflight' },

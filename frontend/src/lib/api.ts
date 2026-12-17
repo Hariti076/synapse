@@ -1,5 +1,7 @@
 import { API_BASE_URL, TOKEN_KEY } from './constants'
 import type {
+  AgentMission,
+  AgentNotification,
   AnalysisResult,
   Assessment,
   GraphData,
@@ -11,6 +13,7 @@ import type {
   MemoryCreate,
   OutcomeResponse,
   OverviewAnalytics,
+  SimulatorResult,
   TokenResponse,
   User,
 } from './types'
@@ -197,5 +200,70 @@ export const api = {
 
   health() {
     return request<HealthStatus>('/api/settings/health', {}, false)
+  },
+
+  listMissions(params?: { status?: string }) {
+    const qs = new URLSearchParams()
+    if (params?.status) qs.set('status', params.status)
+    const query = qs.toString()
+    return request<AgentMission[]>(`/api/missions${query ? `?${query}` : ''}`)
+  },
+
+  getMission(id: string) {
+    return request<AgentMission>(`/api/missions/${id}`)
+  },
+
+  createMission(body: {
+    title: string
+    mission: string
+    service?: string
+    mission_type?: string
+    memory_enabled?: boolean
+    run_immediately?: boolean
+  }) {
+    return request<AgentMission>('/api/missions', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    })
+  },
+
+  approveMission(id: string, body: { status: string; note?: string }) {
+    return request<{ id: string; approval_status: string; note: string }>(
+      `/api/missions/${id}/approval`,
+      { method: 'POST', body: JSON.stringify(body) },
+    )
+  },
+
+  missionLearn(
+    id: string,
+    body: {
+      actual_outcome: string
+      predicted_accurate: boolean
+      what_was_learned: string
+      retain_to_hindsight?: boolean
+      verified?: boolean
+    },
+  ) {
+    return request<{ mission_id: string; learning: Record<string, unknown>; message: string }>(
+      `/api/missions/${id}/learn`,
+      { method: 'POST', body: JSON.stringify(body) },
+    )
+  },
+
+  listNotifications(unreadOnly = false) {
+    const qs = unreadOnly ? '?unread_only=true' : ''
+    return request<AgentNotification[]>(`/api/notifications${qs}`)
+  },
+
+  simulateEvent(body: {
+    scenario: string
+    service?: string
+    title?: string
+    details?: string
+  }) {
+    return request<SimulatorResult>('/api/webhooks/simulator', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    })
   },
 }

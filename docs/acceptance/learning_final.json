@@ -1,0 +1,53 @@
+{
+    "marker":  "ACCEPTANCE-FINAL-c052386f",
+    "retained_in_hindsight":  true,
+    "hindsight_error":  null,
+    "memory_id":  "cb84d157-8b7a-4c54-8ba8-2b52eeee88f5",
+    "pre":  {
+                "id":  "ab134af6-fa7d-42f8-8400-4a8666466ebb",
+                "risk":  "unknown",
+                "tools":  [
+                              "search_historical_incidents",
+                              "hindsight_recall",
+                              "retrieve_solutions"
+                          ],
+                "risks":  0,
+                "recommendations":  0,
+                "memories":  30
+            },
+    "post":  {
+                 "id":  "9c7ca1ad-3fdf-4b2a-afeb-c34a3eab0d1f",
+                 "risk":  "unknown",
+                 "tools":  [
+                               "hindsight_recall",
+                               "search_historical_incidents",
+                               "retrieve_deployment_failures"
+                           ],
+                 "risks":  0,
+                 "recommendations":  0,
+                 "memories":  29
+             },
+    "marker_in_post":  true,
+    "pool_headroom_in_post":  true,
+    "three_mode_after":  {
+                             "risks_none":  2,
+                             "risks_local":  4,
+                             "risks_hindsight":  2,
+                             "evidence_none":  1,
+                             "evidence_local":  0,
+                             "evidence_hindsight":  55,
+                             "memories_none":  0,
+                             "memories_local":  14,
+                             "memories_hindsight":  63,
+                             "latency_ms_none":  11448,
+                             "latency_ms_local":  11300,
+                             "latency_ms_hindsight":  33517,
+                             "risks_with":  2,
+                             "risks_without":  2,
+                             "evidence_with":  55,
+                             "evidence_without":  1,
+                             "latency_ms_with":  33517,
+                             "latency_ms_without":  11448
+                         },
+    "pass":  true
+}

@@ -1,0 +1,41 @@
+﻿{
+    "model":  {
+                  "provider":  "groq",
+                  "same_proposal":  true,
+                  "same_model_config":  true,
+                  "modes":  [
+                                "none",
+                                "local",
+                                "hindsight"
+                            ]
+              },
+    "delta":  {
+                  "risks_none":  3,
+                  "risks_local":  5,
+                  "risks_hindsight":  2,
+                  "evidence_none":  1,
+                  "evidence_local":  11,
+                  "evidence_hindsight":  0,
+                  "memories_none":  0,
+                  "memories_local":  11,
+                  "memories_hindsight":  11,
+                  "latency_ms_none":  2360,
+                  "latency_ms_local":  2534,
+                  "latency_ms_hindsight":  3088,
+                  "risks_with":  2,
+                  "risks_without":  3,
+                  "evidence_with":  0,
+                  "evidence_without":  1,
+                  "latency_ms_with":  3088,
+                  "latency_ms_without":  2360
+              },
+    "none_mode":  "none",
+    "local_mode":  "local",
+    "hindsight_mode":  "hindsight",
+    "none_summary":  "Increasing Payment API concurrency without adjusting connection management risks exhausting the connection pool, amplifying retry storms, and degrading overall reliability during peak events.\r\n",
+    "local_summary":  "Increasing Payment API concurrency without adjusting connection pool or retryâhandler logic reâintroduces the same connectionâpool exhaustion and retryâleak problems that caused the 2025â0142 outage. Historical",
+    "hindsight_summary":  "Increasing Payment API worker concurrency without adjusting the connection pool or retryâhandler lifecycle has repeatedly caused database connection pool exhaustion and service outages. Historical incidents (INCâ2025",
+    "pass_modes":  true,
+    "pass_fair":  true,
+    "pass_memories":  true
+}

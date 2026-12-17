@@ -31,11 +31,15 @@ export function LearningLab() {
     }
   }
 
+  const none = result?.none ?? result?.without_memory
+  const local = result?.local
+  const hindsight = result?.hindsight ?? result?.with_memory
+
   return (
     <div className="space-y-8">
       <PageHeader
         title="Learning Lab"
-        description="Same proposal, same LLM path — with Hindsight memory enabled versus disabled. Use this to demonstrate improvement after new outcomes are retained."
+        description="Fair comparison: identical proposal and Groq model config across no historical memory, local SQLite memory only, and Hindsight-powered memory."
       />
 
       <form onSubmit={onSubmit} className="space-y-4 rounded-xl border border-border bg-surface p-5">
@@ -61,34 +65,49 @@ export function LearningLab() {
         </div>
         <Button type="submit" disabled={loading}>
           {loading ? <Spinner /> : null}
-          Compare memory ON vs OFF
+          Compare three memory modes
         </Button>
         {error ? <p className="text-sm text-danger">{error}</p> : null}
       </form>
 
       {result ? (
         <div className="space-y-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Metric label="Risks (ON)" value={String(result.delta.risks_with)} />
-            <Metric label="Risks (OFF)" value={String(result.delta.risks_without)} />
-            <Metric label="Evidence (ON)" value={String(result.delta.evidence_with)} />
-            <Metric label="Evidence (OFF)" value={String(result.delta.evidence_without)} />
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <Metric label="Evidence (none)" value={String(result.delta.evidence_none ?? result.delta.evidence_without)} />
+            <Metric label="Evidence (local)" value={String(result.delta.evidence_local ?? '—')} />
+            <Metric label="Evidence (hindsight)" value={String(result.delta.evidence_hindsight ?? result.delta.evidence_with)} />
+            <Metric label="Memories (none)" value={String(result.delta.memories_none ?? 0)} />
+            <Metric label="Memories (local)" value={String(result.delta.memories_local ?? 0)} />
+            <Metric label="Memories (hindsight)" value={String(result.delta.memories_hindsight ?? 0)} />
           </div>
           <p className="text-sm text-text-muted">{result.note}</p>
-          <div className="grid gap-6 xl:grid-cols-2">
+          <div className="grid gap-6 xl:grid-cols-3">
             <section className="space-y-3">
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl">Memory ON</h2>
-                <Badge tone="success">Hindsight path</Badge>
+                <h2 className="font-display text-xl">No historical memory</h2>
+                <Badge tone="warning">none</Badge>
               </div>
-              <AssessmentPanel result={result.with_memory} title="With organizational memory" />
+              {none ? <AssessmentPanel result={none} title="General practice only" /> : null}
             </section>
             <section className="space-y-3">
               <div className="flex items-center gap-2">
-                <h2 className="font-display text-xl">Memory OFF</h2>
-                <Badge tone="warning">No org memory</Badge>
+                <h2 className="font-display text-xl">Local memory only</h2>
+                <Badge tone="muted">SQLite</Badge>
               </div>
-              <AssessmentPanel result={result.without_memory} title="Without organizational memory" />
+              {local ? (
+                <AssessmentPanel result={local} title="Local organizational provenance" />
+              ) : (
+                <p className="text-sm text-text-muted">Local mode unavailable in this response.</p>
+              )}
+            </section>
+            <section className="space-y-3">
+              <div className="flex items-center gap-2">
+                <h2 className="font-display text-xl">Hindsight memory</h2>
+                <Badge tone="success">RECALL / REFLECT</Badge>
+              </div>
+              {hindsight ? (
+                <AssessmentPanel result={hindsight} title="Hindsight-powered organizational memory" />
+              ) : null}
             </section>
           </div>
         </div>
@@ -101,7 +120,7 @@ function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-surface p-4">
       <p className="text-xs uppercase tracking-wide text-text-muted">{label}</p>
-      <p className="mt-1 font-display text-2xl text-primary">{value}</p>
+      <p className="mt-1 font-display text-2xl text-wine">{value}</p>
     </div>
   )
 }

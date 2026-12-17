@@ -8,13 +8,16 @@ and callers must surface that status explicitly.
 from __future__ import annotations
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Callable, Optional, TypeVar
 
 from app.core.config import Settings, get_settings
 
 logger = logging.getLogger(__name__)
+
+T = TypeVar("T")
 
 
 class HindsightUnavailableError(RuntimeError):
@@ -163,6 +166,25 @@ class HindsightService:
             # Bank may already exist — treat as success if subsequent ops work
             logger.info("create_bank result/note: %s", exc)
 
+    def _call_isolated(self, fn: Callable[[], T]) -> T:
+        """Run Hindsight SDK calls in an isolated thread with a fresh client.
+
+        FastAPI sync routes run in a threadpool; the Hindsight/aiohttp client can
+        raise 'Timeout context manager should be used inside a task' when reused
+        across those contexts. Isolating avoids that without mocking.
+        """
+
+        def _runner() -> T:
+            # Fresh client bound to this thread's event loop/context
+            self.reset_client()
+            try:
+                return fn()
+            finally:
+                self.reset_client()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            return pool.submit(_runner).result(timeout=max(60.0, self.settings.hindsight_timeout_seconds + 30))
+
     def retain(
         self,
         content: str,
@@ -173,21 +195,24 @@ class HindsightService:
         timestamp: Optional[datetime] = None,
         retain_async: bool = False,
     ) -> Any:
-        client = self.get_client()
-        kwargs: dict[str, Any] = {
-            "bank_id": self.bank_id,
-            "content": content,
-            "retain_async": retain_async,
-        }
-        if context:
-            kwargs["context"] = context
-        if document_id:
-            kwargs["document_id"] = document_id
-        if metadata:
-            kwargs["metadata"] = metadata
-        if timestamp:
-            kwargs["timestamp"] = timestamp
-        return client.retain(**kwargs)
+        def _do() -> Any:
+            client = self.get_client()
+            kwargs: dict[str, Any] = {
+                "bank_id": self.bank_id,
+                "content": content,
+                "retain_async": retain_async,
+            }
+            if context:
+                kwargs["context"] = context
+            if document_id:
+                kwargs["document_id"] = document_id
+            if metadata:
+                kwargs["metadata"] = metadata
+            if timestamp:
+                kwargs["timestamp"] = timestamp
+            return client.retain(**kwargs)
+
+        return self._call_isolated(_do)
 
     def retain_batch(
         self,
@@ -196,15 +221,18 @@ class HindsightService:
         document_id: Optional[str] = None,
         retain_async: bool = False,
     ) -> Any:
-        client = self.get_client()
-        kwargs: dict[str, Any] = {
-            "bank_id": self.bank_id,
-            "items": items,
-            "retain_async": retain_async,
-        }
-        if document_id:
-            kwargs["document_id"] = document_id
-        return client.retain_batch(**kwargs)
+        def _do() -> Any:
+            client = self.get_client()
+            kwargs: dict[str, Any] = {
+                "bank_id": self.bank_id,
+                "items": items,
+                "retain_async": retain_async,
+            }
+            if document_id:
+                kwargs["document_id"] = document_id
+            return client.retain_batch(**kwargs)
+
+        return self._call_isolated(_do)
 
     def recall(
         self,
@@ -215,29 +243,32 @@ class HindsightService:
         types: Optional[list[str]] = None,
         include_chunks: bool = True,
     ) -> RecallResult:
-        client = self.get_client()
-        kwargs: dict[str, Any] = {
-            "bank_id": self.bank_id,
-            "query": query,
-            "budget": budget,
-            "max_tokens": max_tokens,
-            "include_chunks": include_chunks,
-        }
-        if types:
-            kwargs["types"] = types
-        response = client.recall(**kwargs)
-        hits: list[MemoryHit] = []
-        for r in getattr(response, "results", None) or []:
-            hits.append(
-                MemoryHit(
-                    text=getattr(r, "text", "") or "",
-                    memory_type=str(getattr(r, "type", None)) if getattr(r, "type", None) else None,
-                    memory_id=getattr(r, "id", None) or getattr(r, "memory_id", None),
-                    chunk_id=getattr(r, "chunk_id", None),
-                    raw=r.model_dump() if hasattr(r, "model_dump") else {"text": getattr(r, "text", "")},
+        def _do() -> RecallResult:
+            client = self.get_client()
+            kwargs: dict[str, Any] = {
+                "bank_id": self.bank_id,
+                "query": query,
+                "budget": budget,
+                "max_tokens": max_tokens,
+                "include_chunks": include_chunks,
+            }
+            if types:
+                kwargs["types"] = types
+            response = client.recall(**kwargs)
+            hits: list[MemoryHit] = []
+            for r in getattr(response, "results", None) or []:
+                hits.append(
+                    MemoryHit(
+                        text=getattr(r, "text", "") or "",
+                        memory_type=str(getattr(r, "type", None)) if getattr(r, "type", None) else None,
+                        memory_id=getattr(r, "id", None) or getattr(r, "memory_id", None),
+                        chunk_id=getattr(r, "chunk_id", None),
+                        raw=r.model_dump() if hasattr(r, "model_dump") else {"text": getattr(r, "text", "")},
+                    )
                 )
-            )
-        return RecallResult(query=query, results=hits, raw=response)
+            return RecallResult(query=query, results=hits, raw=response)
+
+        return self._call_isolated(_do)
 
     def reflect(
         self,
@@ -246,17 +277,20 @@ class HindsightService:
         context: Optional[str] = None,
         budget: str = "mid",
     ) -> ReflectResult:
-        client = self.get_client()
-        kwargs: dict[str, Any] = {
-            "bank_id": self.bank_id,
-            "query": query,
-            "budget": budget,
-        }
-        if context:
-            kwargs["context"] = context
-        response = client.reflect(**kwargs)
-        text = getattr(response, "text", None) or str(response)
-        return ReflectResult(query=query, text=text, raw=response)
+        def _do() -> ReflectResult:
+            client = self.get_client()
+            kwargs: dict[str, Any] = {
+                "bank_id": self.bank_id,
+                "query": query,
+                "budget": budget,
+            }
+            if context:
+                kwargs["context"] = context
+            response = client.reflect(**kwargs)
+            text = getattr(response, "text", None) or str(response)
+            return ReflectResult(query=query, text=text, raw=response)
+
+        return self._call_isolated(_do)
 
     def list_memories(self, *, limit: int = 50, offset: int = 0, search_query: Optional[str] = None) -> Any:
         client = self.get_client()

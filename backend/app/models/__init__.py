@@ -1,4 +1,6 @@
 from app.models.entities import (
+    AgentMission,
+    AgentNotification,
     AuditEvent,
     DecisionAssessment,
     EvaluationRun,
@@ -7,9 +9,11 @@ from app.models.entities import (
     GraphNode,
     Incident,
     MemoryRecord,
+    MissionEvent,
     Organization,
     OutcomeFeedback,
     User,
+    WebhookDelivery,
 )
 
 __all__ = [
@@ -24,4 +28,8 @@ __all__ = [
     "AuditEvent",
     "EvaluationScenario",
     "EvaluationRun",
+    "AgentMission",
+    "MissionEvent",
+    "AgentNotification",
+    "WebhookDelivery",
 ]

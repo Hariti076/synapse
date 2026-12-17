@@ -170,9 +170,30 @@ export type HandoverResult = {
 
 export type LearningLabResult = {
   proposal: { title: string; proposal: string; service: string }
+  model?: {
+    provider: string
+    same_proposal: boolean
+    same_model_config: boolean
+    modes: string[]
+  }
+  none?: AnalysisResult
+  local?: AnalysisResult
+  hindsight?: AnalysisResult
   with_memory: AnalysisResult
   without_memory: AnalysisResult
   delta: {
+    risks_none?: number
+    risks_local?: number
+    risks_hindsight?: number
+    evidence_none?: number
+    evidence_local?: number
+    evidence_hindsight?: number
+    memories_none?: number
+    memories_local?: number
+    memories_hindsight?: number
+    latency_ms_none?: number
+    latency_ms_local?: number
+    latency_ms_hindsight?: number
     risks_with: number
     risks_without: number
     evidence_with: number
@@ -218,4 +239,72 @@ export type OutcomeResponse = {
   retained_in_hindsight: boolean
   hindsight_error: string | null
   message: string
+}
+
+export type MissionEvent = {
+  id: string
+  sequence: number
+  event_type: string
+  tool_name?: string | null
+  detail: string
+  payload?: Record<string, unknown>
+  success: boolean
+  created_at: string
+}
+
+export type AgentMission = {
+  id: string
+  title: string
+  mission: string
+  mission_type: string
+  service?: string | null
+  status: string
+  agent_status: string
+  memory_enabled: boolean
+  trigger_source: string
+  assessment_id?: string | null
+  risk_level: string
+  summary: string
+  recommendations: Recommendation[]
+  evidence: EvidenceItem[]
+  risks: RiskItem[]
+  tools_selected: string[]
+  retrieved_memories: Array<Record<string, unknown>>
+  approval_status: string
+  learning_outcome?: Record<string, unknown> | null
+  error_message?: string | null
+  latency_ms?: number | null
+  tool_call_count: number
+  round_count: number
+  human_approval_required: boolean
+  execution_blocked: boolean
+  created_at: string
+  updated_at?: string
+  completed_at?: string | null
+  events?: MissionEvent[]
+}
+
+export type AgentNotification = {
+  id: string
+  mission_id?: string | null
+  title: string
+  body: string
+  severity: string
+  read: boolean
+  created_at: string
+}
+
+export type SimulatorResult = {
+  label: string
+  status: string
+  scenario?: string
+  delivery_id: string
+  mission_id: string
+  mission_status?: string
+  risk_level?: string
+  tools_selected?: string[]
+  approval_status?: string
+  human_approval_required?: boolean
+  execution_blocked?: boolean
+  note?: string
 }

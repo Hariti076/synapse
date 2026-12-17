@@ -123,25 +123,50 @@ class AgentService:
         service: str,
         memory_enabled: bool = True,
         local_fallback_memories: Optional[list[dict[str, Any]]] = None,
+        memory_mode: Optional[str] = None,
     ) -> dict[str, Any]:
+        """Fair comparison modes via memory_mode:
+        - none: no historical memory
+        - local: local SQLite provenance only
+        - hindsight: Hindsight RECALL/REFLECT (+ local fallback if sparse)
+        memory_enabled kept for backward compatibility (False → none, True → hindsight).
+        """
         started = time.perf_counter()
-        query = f"Service={service}. Proposal={title}. Details={proposal}"
-        memories, reflect_text, hs_error = self.retrieve_memories(query, memory_enabled=memory_enabled)
+        mode = (memory_mode or ("hindsight" if memory_enabled else "none")).lower()
+        if mode not in {"none", "local", "hindsight"}:
+            mode = "hindsight" if memory_enabled else "none"
+        use_hindsight = mode == "hindsight"
+        use_local = mode in {"local", "hindsight"}
+        memory_enabled = mode != "none"
 
-        # Augment with local verified provenance when Hindsight returns sparse results
-        if memory_enabled and local_fallback_memories and len(memories) < 2:
-            for lm in local_fallback_memories:
-                memories.append(
-                    {
-                        "id": lm.get("id"),
-                        "memory_id": lm.get("id"),
-                        "memory_type": lm.get("memory_type"),
-                        "text": f"{lm.get('title')}: {lm.get('content')}",
-                        "verification_status": lm.get("verification_status"),
-                        "source": "local_provenance_mirror",
-                        "note": "Local SQLite provenance record. Prefer Hindsight hits when available.",
-                    }
-                )
+        query = f"Service={service}. Proposal={title}. Details={proposal}"
+        memories, reflect_text, hs_error = self.retrieve_memories(query, memory_enabled=use_hindsight)
+
+        if mode == "local":
+            memories = []
+            reflect_text = None
+            hs_error = None
+
+        # Local provenance: exclusive in local mode; sparse fallback in hindsight mode
+        if use_local and local_fallback_memories:
+            should_add_local = mode == "local" or (mode == "hindsight" and len(memories) < 2)
+            if should_add_local:
+                for lm in local_fallback_memories:
+                    memories.append(
+                        {
+                            "id": lm.get("id"),
+                            "memory_id": lm.get("id"),
+                            "memory_type": lm.get("memory_type"),
+                            "text": f"{lm.get('title')}: {lm.get('content')}",
+                            "verification_status": lm.get("verification_status"),
+                            "source": "local_sqlite" if mode == "local" else "local_provenance_mirror",
+                            "note": (
+                                "Local SQLite organizational memory only."
+                                if mode == "local"
+                                else "Local SQLite provenance record. Prefer Hindsight hits when available."
+                            ),
+                        }
+                    )
 
         schema_hint = {
             "summary": "string",
@@ -186,6 +211,7 @@ SERVICE: {service}
 PROPOSAL:
 {proposal}
 
+memory_mode: {mode}
 memory_enabled: {memory_enabled}
 hindsight_error: {hs_error}
 hindsight_reflect (may be empty, truncated for context budget): {reflect_for_llm}
@@ -241,6 +267,7 @@ Return JSON matching this schema:
 
         latency_ms = int((time.perf_counter() - started) * 1000)
         payload["latency_ms"] = latency_ms
+        payload["memory_mode"] = mode
         payload["memory_enabled"] = memory_enabled
         payload["retrieved_memories"] = memories
         payload["hindsight_reflect"] = reflect_text

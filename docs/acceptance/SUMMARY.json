@@ -1,0 +1,22 @@
+﻿{
+  "verdict": "PASS",
+  "three_mode": { "pass": true },
+  "learning": {
+    "pass": true,
+    "marker": "ACCEPTANCE-FINAL-c052386f",
+    "retained_in_hindsight": true,
+    "evidence_hindsight_after": 55,
+    "evidence_none_after": 1
+  },
+  "webhook": {
+    "pass": true,
+    "mission_id": "9775a76e-3338-47ed-a799-e1828364288f",
+    "signed": true,
+    "idempotent": true,
+    "bad_signature_401": true
+  },
+  "security": { "pass": true },
+  "visual": { "pass": true, "screenshots": 22 },
+  "git_secrets": { "pass": true },
+  "tests": { "pytest": "22 passed", "frontend_build": "success" }
+}
