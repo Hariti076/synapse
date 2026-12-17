@@ -2,9 +2,9 @@
 
 **Never make the same mistake twice.**
 
-SYNAPSE is a persistent-memory AI agent that helps organizations learn from verified incidents, failed attempts, successful solutions, and human feedback — then blocks repeat failures before the next change ships.
+SYNAPSE is a **memory-first agentic system**: it assigns investigation missions, independently selects tools (including real Hindsight **RETAIN / RECALL / REFLECT**), evaluates evidence, requests human approval, and learns from verified outcomes.
 
-It is **not** a generic chatbot. It performs real **Hindsight RETAIN / RECALL / REFLECT**, Groq-backed reasoning, evidence verification, and human approval gates.
+It is **not** a generic chatbot and does **not** autonomously change production infrastructure.
 
 ## Stack
 
@@ -14,7 +14,7 @@ It is **not** a generic chatbot. It performs real **Hindsight RETAIN / RECALL / 
 | Backend | Python, FastAPI |
 | Database | SQLite (PostgreSQL-compatible SQLAlchemy URL) |
 | Memory | Vectorize Hindsight (`hindsight-client`) |
-| LLM | GroqCloud |
+| LLM | GroqCloud (function calling + JSON validation) |
 | Tests | Pytest, Vitest, Playwright |
 | Deploy prep | Vercel (frontend), Render (API), Docker, GitHub Actions |
 
@@ -24,8 +24,10 @@ It is **not** a generic chatbot. It performs real **Hindsight RETAIN / RECALL / 
 
 ```bash
 cp .env.example .env
-# Add GROQ_API_KEY and HINDSIGHT_API_KEY when available — see docs/ENVIRONMENT.md
+# Add GROQ_API_KEY and HINDSIGHT_API_KEY — see docs/ENVIRONMENT.md
 ```
+
+Never commit `.env`. Keys stay backend-only.
 
 ### 2. Backend
 
@@ -37,8 +39,7 @@ $env:PYTHONPATH="backend"
 .\.venv\Scripts\python -m uvicorn app.main:app --reload --app-dir backend --port 8000
 ```
 
-API: http://localhost:8000  
-Docs: http://localhost:8000/docs
+API: http://localhost:8000 · Docs: http://localhost:8000/docs
 
 ### 3. Frontend
 
@@ -61,50 +62,64 @@ App: http://localhost:5173
 
 Organization slug: `nexora`
 
-## Flagship learning workflow
+## Agent workflow (primary demo)
 
-1. Sign in as `dev@nexora.tech`.
-2. Open **Memory Vault** — Payment API pool exhaustion + Order Management related incident.
-3. Open **Decision Preflight** — propose increasing Payment API concurrency **without** updating connection management.
-4. Review risks, evidence, checklist → **request human approval** (SYNAPSE never auto-executes).
-5. Submit **Outcome**: testing found a retry-handler connection leak → RETAIN to Hindsight.
-6. Open **Learning Lab** — compare memory ON vs OFF; re-run preflight and confirm the new lesson is considered.
+1. Sign in → **Agent Console** (`/app`).
+2. Assign a natural-language mission (e.g. Payment API concurrency without pool changes).
+3. Observe live tool selection logs, recalled memories, risks, and recommendations.
+4. Approve / reject (human gate — execution always blocked).
+5. Record a **verified** learning outcome → Hindsight RETAIN.
+6. Re-run a related mission / Learning Lab three-mode compare to show influence.
 
-Exact credentials for Hindsight/Groq: [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)
+Optional: **DEMO EVENT SIMULATOR** on the console, or a real signed webhook:
+
+`POST /api/webhooks/events` with `X-Synapse-Signature: sha256=<hmac>`  
+(see `docs/API.md` and `.env.example` `SYNAPSE_WEBHOOK_SECRET`).
+
+## Learning Lab (fair comparison)
+
+Same proposal + same Groq model across three modes:
+
+1. No historical memory  
+2. Local SQLite memory only  
+3. Hindsight-powered memory  
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Environment & keys](docs/ENVIRONMENT.md)
 - [Hindsight integration](docs/HINDSIGHT_INTEGRATION.md)
+- [Hindsight & Band AI compliance](docs/COMPLIANCE_HINDSIGHT_BAND.md)
 - [API](docs/API.md)
-- [Evaluation report](docs/EVALUATION_REPORT.md)
-- [Demo script (3 min)](docs/DEMO_SCRIPT.md)
-- [Presentation outline](docs/PRESENTATION_OUTLINE.md)
-- [Technical article](docs/TECHNICAL_ARTICLE.md)
-- [Social post](docs/SOCIAL_POST.md)
-- [Video script](docs/VIDEO_SCRIPT.md)
+- [Install](docs/INSTALL.md)
+- [Hackathon acceptance report](docs/HACKATHON_ACCEPTANCE_REPORT.md)
+- [Demo script](docs/DEMO_SCRIPT.md)
 - [Band AI Desktop usage](docs/BAND_AI_DESKTOP.md)
 
-## Tests
+## Tests & builds
 
 ```bash
 # Backend
 cd backend
-set PYTHONPATH=.
 ..\ .venv\Scripts\python -m pytest tests -q
 
-# Frontend (after UI scaffold)
+# Frontend production build
 cd frontend
-npm test
-npx playwright test
+npm run build
 ```
 
 ## Deployment (do not deploy without permission)
 
-- Frontend: Vercel (`frontend/`, see `frontend/vercel.json`)
-- Backend: Render (`render.yaml`)
-- Optional local stack: `docker compose up` (requires Docker + Groq key for Hindsight container)
+- Frontend: Vercel (`frontend/`, `frontend/vercel.json`) — set `VITE_API_BASE_URL`
+- Backend: Render (`render.yaml`) — set `GROQ_API_KEY`, `HINDSIGHT_API_KEY`, `SYNAPSE_CORS_ORIGINS`, `SYNAPSE_WEBHOOK_SECRET`
+- Optional: `docker compose up`
+
+## GitHub repository prep
+
+1. Create an empty GitHub repo (private or public as required by the hackathon).
+2. Add remote: `git remote add origin git@github.com:<org>/<repo>.git`
+3. Push only after explicit owner approval: `git push -u origin HEAD`
+4. Ensure GitHub Actions secrets (if used) never mirror committed `.env` files.
 
 ## License
 

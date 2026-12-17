@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "log": [
+    {
+      "step": "signin",
+      "ok": true
+    },
+    {
+      "step": "agent_console_visible",
+      "ok": true
+    },
+    {
+      "step": "run_mission",
+      "ok": true
+    },
+    {
+      "step": "approval_controls_present",
+      "ok": true
+    },
+    {
+      "step": "learning_lab_page",
+      "ok": true
+    }
+  ]
+}

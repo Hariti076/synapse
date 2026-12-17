@@ -16,6 +16,8 @@
 3. Add keys when ready (see [ENVIRONMENT.md](ENVIRONMENT.md)):
    - `GROQ_API_KEY`
    - `HINDSIGHT_API_KEY` (+ Cloud base URL) **or** local Hindsight at `http://localhost:8888`
+   - `SYNAPSE_WEBHOOK_SECRET` (for signed deployment/CI webhooks)
+   - Optional: `SYNAPSE_AGENT_MAX_ROUNDS`, `SYNAPSE_AGENT_MAX_TOOL_CALLS`
 4. Backend:
    ```bash
    python -m venv .venv
@@ -29,7 +31,7 @@
    npm install
    npm run dev
    ```
-6. Open http://localhost:5173 and sign in with demo credentials from the README.
+6. Open http://localhost:5173, sign in with demo credentials from the README, and use **Agent Console** (`/app`) as the primary interface.
 
 ## Without credentials
 

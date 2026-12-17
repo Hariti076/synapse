@@ -22,3 +22,11 @@ services:
         value: nexora-org-memory
       - key: SYNAPSE_CORS_ORIGINS
         sync: false
+      - key: SYNAPSE_WEBHOOK_SECRET
+        sync: false
+      - key: SYNAPSE_WEBHOOK_REQUIRE_AUTH
+        value: "true"
+      - key: SYNAPSE_AGENT_MAX_ROUNDS
+        value: "8"
+      - key: SYNAPSE_AGENT_MAX_TOOL_CALLS
+        value: "16"

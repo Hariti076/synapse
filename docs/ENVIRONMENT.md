@@ -4,10 +4,17 @@
 
 | Variable | Where | Purpose |
 |----------|-------|---------|
-| `GROQ_API_KEY` | Backend `.env` | SYNAPSE agent reasoning (Learning Lab, narrative generation) |
+| `GROQ_API_KEY` | Backend `.env` | Agent reasoning, tool-calling, Learning Lab |
+| `GROQ_MODEL` | Backend `.env` | Default `openai/gpt-oss-20b` |
 | `HINDSIGHT_BASE_URL` | Backend `.env` | Hindsight Cloud or self-hosted API URL |
 | `HINDSIGHT_API_KEY` | Backend `.env` | Required for Hindsight Cloud (`https://api.hindsight.ai`) |
+| `HINDSIGHT_BANK_ID` | Backend `.env` | Memory bank id (default `nexora-org-memory`) |
 | `SYNAPSE_SECRET_KEY` | Backend `.env` | JWT signing secret |
+| `SYNAPSE_WEBHOOK_SECRET` | Backend `.env` | HMAC secret for `/api/webhooks/events` |
+| `SYNAPSE_WEBHOOK_REQUIRE_AUTH` | Backend `.env` | Default `true` |
+| `SYNAPSE_AGENT_MAX_ROUNDS` | Backend `.env` | Agent loop bound (default `8`) |
+| `SYNAPSE_AGENT_MAX_TOOL_CALLS` | Backend `.env` | Tool-call bound (default `16`) |
+| `SYNAPSE_CORS_ORIGINS` | Backend `.env` | Comma-separated allowed origins |
 | `VITE_API_BASE_URL` | Frontend `.env` | Browser → API base URL (default `http://localhost:8000`) |
 
 API keys stay on the backend only. Never put Groq or Hindsight keys in Vite env vars.

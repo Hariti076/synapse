@@ -20,6 +20,7 @@ from app.services.hindsight_service import (
     HindsightUnavailableError,
     get_hindsight_service,
 )
+from app.services.response_validation import validate_assessment_payload
 
 
 SYSTEM_PROMPT = """You are SYNAPSE — Organizational Memory & Proactive Failure Prevention Agent.
@@ -266,6 +267,7 @@ Return JSON matching this schema:
                 )
 
         latency_ms = int((time.perf_counter() - started) * 1000)
+        payload, _ = validate_assessment_payload(payload)
         payload["latency_ms"] = latency_ms
         payload["memory_mode"] = mode
         payload["memory_enabled"] = memory_enabled

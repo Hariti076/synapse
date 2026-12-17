@@ -24,6 +24,12 @@ from app.models.entities import (
 from app.services.agent_tools import TOOL_DEFINITIONS, ToolContext, execute_tool
 from app.services.groq_service import GroqService, GroqUnavailableError, get_groq_service
 from app.services.hindsight_service import get_hindsight_service
+from app.services.response_validation import (
+    insufficient_evidence_fallback,
+    needs_retry,
+    parse_json_object,
+    validate_assessment_payload,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -53,21 +59,11 @@ When investigation is complete, respond with ONLY a JSON object (no tool calls) 
 
 
 def _parse_json_loose(text: str) -> dict[str, Any]:
+    parsed = parse_json_object(text)
+    if parsed:
+        return parsed
     text = (text or "").strip()
-    if not text:
-        return {}
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        import re
-
-        match = re.search(r"\{[\s\S]*\}", text)
-        if match:
-            try:
-                return json.loads(match.group(0))
-            except json.JSONDecodeError:
-                return {"summary": text[:2000], "raw_text": True}
-        return {"summary": text[:2000], "raw_text": True}
+    return {"summary": text[:2000], "raw_text": True} if text else {}
 
 
 class AgentRuntime:
@@ -221,16 +217,14 @@ class AgentRuntime:
                 messages.append(assistant_dict)
 
                 if not tool_calls:
-                    final_payload = _parse_json_loose(content)
-                    seq += 1
-                    self._emit(
+                    final_payload = self._validate_final_assessment(
                         db,
                         mission,
-                        event_type="recommendation",
-                        detail="Agent produced final evidence-grounded recommendation.",
-                        payload={"preview": (content or "")[:1500]},
-                        sequence=seq,
+                        messages=messages,
+                        raw_content=content,
+                        sequence_start=seq,
                     )
+                    seq = int(final_payload.pop("_seq", seq))
                     db.commit()
                     break
 
@@ -354,7 +348,14 @@ class AgentRuntime:
                             max_tokens=2048,
                             json_mode=True,
                         )
-                        final_payload = _parse_json_loose(wrap)
+                        final_payload = self._validate_final_assessment(
+                            db,
+                            mission,
+                            messages=messages,
+                            raw_content=wrap,
+                            sequence_start=seq,
+                        )
+                        seq = int(final_payload.pop("_seq", seq))
                     except Exception as exc:  # noqa: BLE001
                         last_error = str(exc)
                     break
@@ -375,7 +376,14 @@ class AgentRuntime:
                             max_tokens=2048,
                             json_mode=True,
                         )
-                        final_payload = _parse_json_loose(wrap)
+                        final_payload = self._validate_final_assessment(
+                            db,
+                            mission,
+                            messages=messages,
+                            raw_content=wrap,
+                            sequence_start=seq,
+                        )
+                        seq = int(final_payload.pop("_seq", seq))
                     except Exception as exc:  # noqa: BLE001
                         last_error = str(exc)
 
@@ -421,6 +429,90 @@ class AgentRuntime:
             notify_user_id=notify_user_id,
             seq=seq,
         )
+
+    def _validate_final_assessment(
+        self,
+        db: Session,
+        mission: AgentMission,
+        *,
+        messages: list[dict[str, Any]],
+        raw_content: str,
+        sequence_start: int,
+        max_retries: int = 2,
+    ) -> dict[str, Any]:
+        """Strict JSON validation with bounded retries; never fabricate risk_level."""
+        seq = sequence_start
+        candidate = _parse_json_loose(raw_content)
+        normalized, errors = validate_assessment_payload(candidate)
+        attempt = 0
+        while needs_retry(errors) and attempt < max_retries and self.groq.is_configured():
+            attempt += 1
+            seq += 1
+            self._emit(
+                db,
+                mission,
+                event_type="status",
+                detail=f"Assessment validation retry {attempt}/{max_retries}: {errors}",
+                payload={"errors": errors},
+                success=False,
+                sequence=seq,
+            )
+            db.commit()
+            repair_messages = messages + [
+                {"role": "assistant", "content": raw_content or json.dumps(candidate)},
+                {
+                    "role": "user",
+                    "content": (
+                        "Your previous JSON failed validation: "
+                        f"{errors}. Return ONLY a valid assessment JSON. "
+                        "risk_level MUST be one of critical|high|medium|low|unknown. "
+                        "If evidence is insufficient, set risk_level to unknown and "
+                        "claim_type insufficient_evidence. Do NOT invent incidents or risk levels."
+                    ),
+                },
+            ]
+            try:
+                raw_content = self.groq.chat(
+                    repair_messages,
+                    temperature=0.0,
+                    max_tokens=2048,
+                    json_mode=True,
+                )
+                candidate = _parse_json_loose(raw_content)
+                normalized, errors = validate_assessment_payload(candidate)
+            except Exception as exc:  # noqa: BLE001
+                errors = [f"retry_failed:{exc}"]
+                break
+
+        if needs_retry(errors) and not normalized.get("risk_level"):
+            normalized = insufficient_evidence_fallback(
+                detail=f"Structured assessment validation failed after retries: {errors}"
+            )
+        elif "empty_payload" in errors:
+            normalized = insufficient_evidence_fallback(
+                detail="Model returned no structured assessment; risk_level left unknown."
+            )
+
+        # Final hard normalize — guarantees valid enum, never fabricates severity
+        normalized, final_errors = validate_assessment_payload(normalized)
+        seq += 1
+        self._emit(
+            db,
+            mission,
+            event_type="recommendation",
+            detail=(
+                f"Validated assessment risk_level={normalized.get('risk_level')} "
+                f"(errors={final_errors or errors or []})"
+            ),
+            payload={
+                "risk_level": normalized.get("risk_level"),
+                "validation": normalized.get("validation"),
+                "preview": (normalized.get("summary") or "")[:1200],
+            },
+            sequence=seq,
+        )
+        normalized["_seq"] = seq
+        return normalized
 
     def _deterministic_fallback(
         self,
@@ -527,23 +619,9 @@ class AgentRuntime:
         seq: int,
     ) -> AgentMission:
         if not final_payload:
-            final_payload = {
-                "summary": last_error or "Investigation incomplete",
-                "risk_level": "unknown",
-                "risks": ctx.risks,
-                "evidence": [],
-                "recommendations": [],
-                "testing_checklist": ctx.checklist,
-                "human_approval_required": True,
-                "execution_blocked": True,
-            }
-
-        # If the model nested the assessment JSON inside summary as a string, unwrap it
-        summary_val = final_payload.get("summary")
-        if isinstance(summary_val, str) and summary_val.strip().startswith("{") and "risk_level" in summary_val:
-            nested = _parse_json_loose(summary_val)
-            if nested.get("risk_level") or nested.get("risks"):
-                final_payload = {**nested, **{k: v for k, v in final_payload.items() if k not in nested}}
+            final_payload = insufficient_evidence_fallback(
+                detail=last_error or "Investigation incomplete"
+            )
 
         # Merge tool-accumulated state if model omitted fields
         if not final_payload.get("risks") and ctx.risks:
@@ -560,7 +638,10 @@ class AgentRuntime:
                 }
                 for m in ctx.recalled_memories[:10]
             ]
+        if ctx.recalled_memories and not final_payload.get("retrieved_memories"):
+            final_payload["retrieved_memories"] = ctx.recalled_memories[:30]
 
+        final_payload, _val_errors = validate_assessment_payload(final_payload)
         final_payload.setdefault("human_approval_required", True)
         final_payload.setdefault("execution_blocked", True)
         final_payload["tools_selected"] = list(dict.fromkeys(tools_selected))
