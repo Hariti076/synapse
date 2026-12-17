@@ -1,0 +1,24 @@
+# Render blueprint for SYNAPSE API (free/starter compatible).
+# Do not deploy without explicit permission from the project owner.
+services:
+  - type: web
+    name: synapse-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SYNAPSE_SECRET_KEY
+        generateValue: true
+      - key: SYNAPSE_DATABASE_URL
+        value: sqlite:///./synapse.db
+      - key: GROQ_API_KEY
+        sync: false
+      - key: HINDSIGHT_BASE_URL
+        value: https://api.hindsight.ai
+      - key: HINDSIGHT_API_KEY
+        sync: false
+      - key: HINDSIGHT_BANK_ID
+        value: nexora-org-memory
+      - key: SYNAPSE_CORS_ORIGINS
+        sync: false
