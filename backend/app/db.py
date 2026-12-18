@@ -6,13 +6,14 @@ from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from app.core.config import get_settings
 
 settings = get_settings()
-connect_args = {"check_same_thread": False} if settings.synapse_database_url.startswith("sqlite") else {}
-engine = create_engine(settings.synapse_database_url, connect_args=connect_args, future=True)
+_db_url = settings.database_url
+connect_args = {"check_same_thread": False} if _db_url.startswith("sqlite") else {}
+engine = create_engine(_db_url, connect_args=connect_args, future=True, pool_pre_ping=True)
 
 
 @event.listens_for(engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record) -> None:  # type: ignore[no-untyped-def]
-    if settings.synapse_database_url.startswith("sqlite"):
+    if _db_url.startswith("sqlite"):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()

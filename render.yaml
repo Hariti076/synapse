@@ -1,25 +1,49 @@
-# Render blueprint for SYNAPSE API (free/starter compatible).
-# Do not deploy without explicit permission from the project owner.
+# SYNAPSE API — Render free-tier blueprint
+# Free web service + Free Postgres (expires after 30 days — see docs).
+# Set secret env vars in the Render dashboard (never commit secrets).
+
+databases:
+  - name: synapse-db
+    plan: free
+    databaseName: synapse
+    user: synapse
+
 services:
   - type: web
     name: synapse-api
     runtime: python
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/settings/health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SYNAPSE_ENV
+        value: production
       - key: SYNAPSE_SECRET_KEY
         generateValue: true
       - key: SYNAPSE_DATABASE_URL
-        value: sqlite:///./synapse.db
+        fromDatabase:
+          name: synapse-db
+          property: connectionString
       - key: GROQ_API_KEY
         sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
       - key: HINDSIGHT_BASE_URL
         value: https://api.hindsight.ai
       - key: HINDSIGHT_API_KEY
         sync: false
       - key: HINDSIGHT_BANK_ID
         value: nexora-org-memory
+      - key: HINDSIGHT_BANK_NAME
+        value: Nexora Organizational Memory
+      - key: HINDSIGHT_AUTO_CREATE_BANK
+        value: "true"
+      - key: HINDSIGHT_SEED_ON_STARTUP
+        value: "true"
       - key: SYNAPSE_CORS_ORIGINS
         sync: false
       - key: SYNAPSE_WEBHOOK_SECRET
@@ -30,3 +54,5 @@ services:
         value: "8"
       - key: SYNAPSE_AGENT_MAX_TOOL_CALLS
         value: "16"
+      - key: SYNAPSE_ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"

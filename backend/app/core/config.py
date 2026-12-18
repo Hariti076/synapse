@@ -40,6 +40,16 @@ class Settings(BaseSettings):
         return [o.strip() for o in self.synapse_cors_origins.split(",") if o.strip()]
 
     @property
+    def database_url(self) -> str:
+        """Normalize provider URLs for SQLAlchemy + psycopg."""
+        url = self.synapse_database_url.strip()
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql://") and "+psycopg" not in url:
+            url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
+    @property
     def groq_configured(self) -> bool:
         return bool(self.groq_api_key.strip())
 
