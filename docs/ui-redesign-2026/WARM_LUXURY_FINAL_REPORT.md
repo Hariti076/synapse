@@ -85,4 +85,8 @@ Harnesses: `frontend/e2e/warm-luxury-all.spec.ts`, `frontend/e2e/warm-luxury-aut
 
 ## Final local Git commit ID
 
-Recorded after commit below.
+`510a2a9907e462a0ccf15739c2db1790a1936879` (`510a2a9`)
+
+Message: `feat(ui): extend Warm Luxury design system across all SYNAPSE routes`
+
+Not pushed. No deploy.
