@@ -37,9 +37,9 @@ export function NeuralCore({
 
   const nodes = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * Math.PI * 2
-        const r = 0.32 + (i % 3) * 0.06
+      Array.from({ length: 14 }, (_, i) => {
+        const a = (i / 14) * Math.PI * 2
+        const r = 0.3 + (i % 4) * 0.055
         return { a, r, id: i }
       }),
     [],
@@ -68,23 +68,26 @@ export function NeuralCore({
       const cy = h / 2 + (pointer.current.y - 0.5) * (interactive ? 8 : 0)
       const speed =
         state === 'investigating' || state === 'analyzing'
-          ? 0.012
+          ? 0.011
           : state === 'recalling' || state === 'learning'
-            ? 0.008
-            : 0.003
+            ? 0.007
+            : 0.0028
       if (!reduce) t += speed
 
-      ctx.strokeStyle = 'rgba(167, 188, 189, 0.55)'
-      ctx.lineWidth = 1
-      ctx.beginPath()
-      ctx.arc(cx, cy, w * 0.38, 0, Math.PI * 2)
-      ctx.stroke()
+      // fine orbital rings
+      for (const r of [0.28, 0.38, 0.46]) {
+        ctx.strokeStyle = 'rgba(183, 161, 140, 0.35)'
+        ctx.lineWidth = 1
+        ctx.beginPath()
+        ctx.arc(cx, cy, w * r, 0, Math.PI * 2)
+        ctx.stroke()
+      }
 
       const pts = nodes.map((n) => {
-        const spin = state === 'idle' || reduce ? 0 : t
+        const spin = state === 'idle' || reduce ? t * 0.15 : t
         const breathe = state === 'idle' && !reduce ? Math.sin(t * 2) * 0.01 : 0
         const x = cx + Math.cos(n.a + spin) * w * (n.r + breathe)
-        const y = cy + Math.sin(n.a + spin * 0.85) * h * (n.r + breathe)
+        const y = cy + Math.sin(n.a + spin * 0.88) * h * (n.r + breathe)
         return { x, y, n }
       })
 
@@ -92,25 +95,23 @@ export function NeuralCore({
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i]
           const b = pts[j]
-          const dx = a.x - b.x
-          const dy = a.y - b.y
-          const dist = Math.hypot(dx, dy)
-          if (dist > w * 0.42) continue
+          const dist = Math.hypot(a.x - b.x, a.y - b.y)
+          if (dist > w * 0.4) continue
           const lit =
-            state === 'recalling' || state === 'learning' || state === 'analyzing' ? 0.55 : 0.22
-          ctx.strokeStyle = `rgba(139, 177, 173, ${lit * (1 - dist / (w * 0.42))})`
+            state === 'recalling' || state === 'learning' || state === 'analyzing' ? 0.5 : 0.18
+          ctx.strokeStyle = `rgba(118, 46, 64, ${lit * (1 - dist / (w * 0.4))})`
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
           ctx.stroke()
 
           if ((state === 'analyzing' || state === 'investigating') && !reduce) {
-            const p = (Math.sin(t * 4 + i + j) + 1) / 2
+            const p = (Math.sin(t * 3.5 + i + j) + 1) / 2
             const px = a.x + (b.x - a.x) * p
             const py = a.y + (b.y - a.y) * p
-            ctx.fillStyle = palette.veranda
+            ctx.fillStyle = palette.burgundy
             ctx.beginPath()
-            ctx.arc(px, py, 1.3, 0, Math.PI * 2)
+            ctx.arc(px, py, 1.2, 0, Math.PI * 2)
             ctx.fill()
           }
         }
@@ -121,25 +122,16 @@ export function NeuralCore({
           state === 'recalling' ||
           state === 'learning' ||
           (state === 'awaiting_approval' && p.n.id % 3 === 0)
-        ctx.fillStyle = active
-          ? state === 'awaiting_approval'
-            ? palette.cupid
-            : palette.veranda
-          : palette.sky
+        ctx.fillStyle = active ? palette.burgundy : palette.taupe
         ctx.beginPath()
-        ctx.arc(p.x, p.y, active ? 3.2 : 2.1, 0, Math.PI * 2)
+        ctx.arc(p.x, p.y, active ? 3.1 : 2, 0, Math.PI * 2)
         ctx.fill()
       }
 
       const grd = ctx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.15)
-      if (state === 'awaiting_approval') {
-        grd.addColorStop(0, 'rgba(230, 116, 142, 0.85)')
-        grd.addColorStop(0.45, 'rgba(229, 169, 169, 0.35)')
-      } else {
-        grd.addColorStop(0, 'rgba(139, 177, 173, 0.9)')
-        grd.addColorStop(0.45, 'rgba(167, 188, 189, 0.4)')
-      }
-      grd.addColorStop(1, 'rgba(139, 177, 173, 0)')
+      grd.addColorStop(0, 'rgba(118, 46, 64, 0.88)')
+      grd.addColorStop(0.45, 'rgba(118, 46, 64, 0.28)')
+      grd.addColorStop(1, 'rgba(118, 46, 64, 0)')
       ctx.fillStyle = grd
       ctx.beginPath()
       ctx.arc(cx, cy, w * 0.15, 0, Math.PI * 2)
@@ -169,30 +161,30 @@ export function NeuralCore({
           reduce
             ? {}
             : state === 'idle'
-              ? { scale: [1, 1.02, 1] }
+              ? { scale: [1, 1.015, 1] }
               : state === 'completed'
-                ? { scale: [1, 1.04, 1] }
+                ? { scale: [1, 1.03, 1] }
                 : { scale: 1 }
         }
-        transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+        transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
         className="relative"
         style={{ width: size, height: size }}
       >
         <div
-          className="pointer-events-none absolute inset-8 rounded-full opacity-50 blur-2xl"
+          className="pointer-events-none absolute inset-8 rounded-full opacity-45 blur-2xl"
           style={{
             background:
               state === 'awaiting_approval'
-                ? 'radial-gradient(circle, rgba(230,116,142,0.28), transparent 70%)'
-                : 'radial-gradient(circle, rgba(139,177,173,0.28), transparent 70%)',
+                ? 'radial-gradient(circle, rgba(166,124,61,0.28), transparent 70%)'
+                : 'radial-gradient(circle, rgba(118,46,64,0.22), transparent 70%)',
           }}
         />
         <canvas ref={canvasRef} aria-hidden className="relative z-10" />
         <svg className="pointer-events-none absolute inset-0" width={size} height={size}>
           <defs>
             <radialGradient id={`${gid}-halo`} cx="50%" cy="50%" r="50%">
-              <stop offset="60%" stopColor="transparent" />
-              <stop offset="100%" stopColor="rgba(167,188,189,0.3)" />
+              <stop offset="62%" stopColor="transparent" />
+              <stop offset="100%" stopColor="rgba(183,161,140,0.28)" />
             </radialGradient>
           </defs>
           <circle cx={size / 2} cy={size / 2} r={size * 0.46} fill={`url(#${gid}-halo)`} />
@@ -201,7 +193,7 @@ export function NeuralCore({
       <p
         className={cn(
           'text-[11px] font-medium tracking-[0.14em] uppercase',
-          tone === 'dark' ? 'text-sky' : 'text-muted',
+          tone === 'dark' ? 'text-champagne' : 'text-muted',
         )}
       >
         {label || STATE_LABEL[state]}

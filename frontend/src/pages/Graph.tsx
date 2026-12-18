@@ -14,11 +14,11 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 
 const TYPE_COLORS: Record<string, string> = {
-  service: '#8BB1AD',
-  incident: '#E6748E',
-  team: '#A7BCBD',
-  memory: '#E5A9A9',
-  root_cause: '#243836',
+  service: '#762E40',
+  incident: '#9B3045',
+  team: '#B7A18C',
+  memory: '#A67C3D',
+  root_cause: '#292421',
 }
 
 function layoutNodes(raw: GraphData['nodes']): Node[] {
@@ -39,8 +39,8 @@ function layoutNodes(raw: GraphData['nodes']): Node[] {
         data: { label: n.data?.label || n.id },
         style: {
           background: '#FFFFFF',
-          border: `1px solid ${TYPE_COLORS[type] || '#8BB1AD'}`,
-          color: '#243836',
+          border: `1px solid ${TYPE_COLORS[type] || '#762E40'}`,
+          color: '#292421',
           borderRadius: 8,
           padding: 10,
           fontSize: 12,
@@ -84,9 +84,9 @@ export function Graph() {
         target: e.target,
         label: e.label || e.data?.relation,
         animated: true,
-        style: { stroke: 'rgba(139,177,173,0.55)' },
-        labelStyle: { fill: '#5A6E6C', fontSize: 10 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: '#8BB1AD' },
+        style: { stroke: 'rgba(118,46,64,0.55)' },
+        labelStyle: { fill: '#6B5E52', fontSize: 10 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#762E40' },
       })),
     [data],
   )
@@ -107,12 +107,12 @@ export function Graph() {
           </div>
         ) : (
           <ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}>
-            <Background color="#C9D6D4" gap={24} />
+            <Background color="#DDD2C3" gap={24} />
             <Controls />
             <MiniMap
-              nodeColor="#8BB1AD"
-              maskColor="rgba(237,236,219,0.85)"
-              style={{ background: '#EDECDB' }}
+              nodeColor="#762E40"
+              maskColor="rgba(248,245,239,0.88)"
+              style={{ background: '#F8F5EF' }}
             />
           </ReactFlow>
         )}

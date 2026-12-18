@@ -5,12 +5,12 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'accent'
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-veranda text-white hover:bg-[#7aa39f] shadow-sm shadow-veranda/25 disabled:bg-sky/50 disabled:text-white/80 disabled:shadow-none',
+    'bg-burgundy text-white hover:bg-burgundy-deep shadow-sm shadow-burgundy/20 disabled:bg-taupe/50 disabled:text-white/80 disabled:shadow-none',
   secondary:
-    'bg-white text-ink border border-border hover:bg-lychee hover:border-sky',
-  ghost: 'bg-transparent text-muted hover:text-ink hover:bg-white/70',
+    'bg-white text-espresso border border-border hover:bg-champagne/60 hover:border-taupe',
+  ghost: 'bg-transparent text-muted hover:text-espresso hover:bg-champagne/50',
   danger: 'bg-danger/10 text-danger border border-danger/25 hover:bg-danger/15',
-  accent: 'bg-cupid/15 text-cupid border border-cupid/25 hover:bg-cupid/20',
+  accent: 'bg-burgundy/10 text-burgundy border border-burgundy/20 hover:bg-burgundy/15',
 }
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {

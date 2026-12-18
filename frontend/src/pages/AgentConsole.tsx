@@ -186,11 +186,11 @@ export function AgentConsole() {
           <motion.h1
             initial={reduce ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-heading text-[28px] font-semibold tracking-tight text-ink md:text-[32px]"
+            className="font-heading text-[28px] font-semibold tracking-tight text-espresso md:text-[30px]"
           >
             Agent Console
           </motion.h1>
-          <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-muted">
+          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">
             Assign missions in natural language. The agent selects tools, recalls organizational
             experience, and returns evidence-grounded recommendations.
           </p>
@@ -216,15 +216,15 @@ export function AgentConsole() {
 
       {/* Primary interaction: mission input */}
       <form onSubmit={onAssign} className="panel space-y-4 p-5 md:p-6">
-        <div className="flex items-center gap-2 text-[14px] font-semibold text-ink">
-          <Sparkles size={16} className="text-veranda" /> Assign mission
+        <div className="flex items-center gap-2 text-[14px] font-semibold text-espresso">
+          <Sparkles size={16} className="text-burgundy" /> Assign mission
         </div>
         <div className="flex flex-wrap gap-2">
           {SUGGESTED.map((s) => (
             <button
               key={s.title}
               type="button"
-              className="rounded-[8px] border border-border bg-lychee px-3 py-1.5 text-[12px] font-medium text-muted transition hover:border-veranda/30 hover:text-veranda"
+              className="rounded-[8px] border border-border bg-white px-3 py-1.5 text-[12px] font-medium text-muted transition hover:border-burgundy/35 hover:bg-champagne/50 hover:text-burgundy"
               onClick={() => {
                 setTitle(s.title)
                 setMission(s.mission)
@@ -271,7 +271,7 @@ export function AgentConsole() {
           <label className="flex h-10 items-center gap-2 text-[13px] text-muted">
             <input
               type="checkbox"
-              className="size-4 rounded border-border accent-veranda"
+              className="size-4 rounded border-border accent-burgundy"
               checked={memoryEnabled}
               onChange={(e) => setMemoryEnabled(e.target.checked)}
             />
@@ -287,8 +287,8 @@ export function AgentConsole() {
       <section className="rounded-[10px] border border-dashed border-border bg-white px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
-              <Radio size={14} className="text-veranda" />
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-espresso">
+              <Radio size={14} className="text-burgundy" />
               Demo event simulator
             </div>
             <p className="mt-1 text-[12px] text-muted">
@@ -326,11 +326,11 @@ export function AgentConsole() {
                   className={cn(
                     'w-full rounded-[8px] border px-3 py-2.5 text-left transition',
                     selectedId === m.id
-                      ? 'border-veranda/30 bg-veranda/5'
+                      ? 'border-burgundy/30 bg-burgundy/5'
                       : 'border-transparent bg-white hover:border-border',
                   )}
                 >
-                  <p className="truncate text-[13px] font-medium text-ink">{m.title}</p>
+                  <p className="truncate text-[13px] font-medium text-espresso">{m.title}</p>
                   <p className="mt-0.5 text-[11px] text-muted">
                     {m.status} · {m.risk_level} · {m.tool_call_count} tools
                   </p>
@@ -349,7 +349,7 @@ export function AgentConsole() {
             <ul className="max-h-36 space-y-2 overflow-y-auto text-[12px]">
               {notifications.slice(0, 8).map((n) => (
                 <li key={n.id} className="border-b border-border pb-2 last:border-0">
-                  <p className="font-medium text-ink">{n.title}</p>
+                  <p className="font-medium text-espresso">{n.title}</p>
                   <p className="text-muted">{n.body}</p>
                 </li>
               ))}
@@ -372,7 +372,7 @@ export function AgentConsole() {
               <>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <h2 className="font-heading text-[20px] font-semibold tracking-tight text-ink md:text-[22px]">
+                    <h2 className="font-heading text-[20px] font-semibold tracking-tight text-espresso md:text-[22px]">
                       {detail.title}
                     </h2>
                     <p className="mt-1 text-[13px] leading-relaxed text-muted">{detail.mission}</p>
@@ -403,7 +403,7 @@ export function AgentConsole() {
                     {(detail.tools_selected || []).map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-border bg-lychee px-2 py-1 font-mono text-[11px] text-ink"
+                        className="rounded-md border border-border bg-champagne px-2 py-1 font-mono text-[11px] text-espresso"
                       >
                         {t}
                       </span>
@@ -422,8 +422,8 @@ export function AgentConsole() {
                   <Panel title="Retrieved memories">
                     <ul className="max-h-48 space-y-2 overflow-y-auto text-sm">
                       {(detail.retrieved_memories || []).slice(0, 12).map((m, i) => (
-                        <li key={String(m.id || i)} className="rounded-[8px] bg-lychee p-2.5">
-                          <span className="text-[13px] font-medium text-ink">
+                        <li key={String(m.id || i)} className="rounded-[8px] bg-champagne p-2.5">
+                          <span className="text-[13px] font-medium text-espresso">
                             {String(m.title || m.memory_type || 'memory')}
                           </span>
                           <p className="mt-1 line-clamp-3 text-[12px] text-muted">
@@ -443,7 +443,7 @@ export function AgentConsole() {
                           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" />
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-[13px] font-medium text-ink">{r.title}</p>
+                              <p className="text-[13px] font-medium text-espresso">{r.title}</p>
                               <Badge tone={claimTone(r.claim_type)}>{r.claim_type}</Badge>
                             </div>
                             <p className="text-[12px] text-muted">
@@ -462,12 +462,12 @@ export function AgentConsole() {
                 </div>
 
                 <Panel title="Recommendation">
-                  <p className="text-[14px] text-ink">{detail.summary}</p>
+                  <p className="text-[14px] text-espresso">{detail.summary}</p>
                   <ul className="mt-3 space-y-2 text-sm">
                     {(detail.recommendations || []).map((r, i) => (
                       <li
                         key={i}
-                        className="rounded-[8px] border border-border bg-lychee px-3 py-2.5 text-[13px]"
+                        className="rounded-[8px] border border-border bg-champagne px-3 py-2.5 text-[13px]"
                       >
                         {r.action}{' '}
                         <span className="text-[12px] text-muted">
@@ -505,8 +505,8 @@ export function AgentConsole() {
                     Only verified findings are retained to Hindsight — never unverified assumptions.
                   </p>
                   {detail.learning_outcome ? (
-                    <div className="rounded-[8px] border border-border bg-lychee p-3 text-sm">
-                      <p className="flex items-center gap-2 font-medium text-ink">
+                    <div className="rounded-[8px] border border-border bg-champagne p-3 text-sm">
+                      <p className="flex items-center gap-2 font-medium text-espresso">
                         <CheckCircle2 size={16} className="text-success" /> Learning recorded
                       </p>
                       <pre className="tech-log mt-2 overflow-x-auto text-[11px] text-muted">
@@ -528,7 +528,7 @@ export function AgentConsole() {
                       <label className="flex items-center gap-2 text-[13px] text-muted">
                         <input
                           type="checkbox"
-                          className="size-4 accent-veranda"
+                          className="size-4 accent-burgundy"
                           checked={predictedAccurate}
                           onChange={(e) => setPredictedAccurate(e.target.checked)}
                         />
@@ -559,12 +559,12 @@ function Stat({
   value: string
 }) {
   return (
-    <div className="rounded-[8px] border border-border bg-lychee px-3 py-3">
+    <div className="rounded-[8px] border border-border bg-champagne px-3 py-3">
       <p className="flex items-center gap-2 text-[11px] font-medium text-muted">
         {icon}
         {label}
       </p>
-      <p className="mt-1 text-[14px] font-semibold text-ink">{value}</p>
+      <p className="mt-1 text-[14px] font-semibold text-espresso">{value}</p>
     </div>
   )
 }
@@ -575,7 +575,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
     <div className="space-y-2">
       <button
         type="button"
-        className="flex w-full items-center justify-between text-left text-[13px] font-semibold text-ink"
+        className="flex w-full items-center justify-between text-left text-[13px] font-semibold text-espresso"
         onClick={() => setOpen((v) => !v)}
       >
         {title}
@@ -611,12 +611,12 @@ function EventLog({ events }: { events: MissionEvent[] }) {
           key={e.id}
           className={cn(
             'rounded-[6px] border px-2.5 py-2',
-            e.success ? 'border-border bg-lychee' : 'border-danger/30 bg-danger/5',
+            e.success ? 'border-border bg-champagne' : 'border-danger/30 bg-danger/5',
           )}
         >
           <span className="text-muted">#{e.sequence}</span>{' '}
-          <span className="font-medium text-ink">{e.event_type}</span>
-          {e.tool_name ? <span className="text-veranda"> · {e.tool_name}</span> : null}
+          <span className="font-medium text-espresso">{e.event_type}</span>
+          {e.tool_name ? <span className="text-burgundy"> · {e.tool_name}</span> : null}
           <p className="mt-1 whitespace-pre-wrap text-muted">{e.detail}</p>
         </li>
       ))}

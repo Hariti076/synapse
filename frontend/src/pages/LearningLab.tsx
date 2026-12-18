@@ -116,7 +116,7 @@ export function LearningLab() {
           className="space-y-8"
         >
           <div className="panel p-5">
-            <h2 className="font-heading text-[20px] font-semibold text-ink">Comparison metrics</h2>
+            <h2 className="font-heading text-[20px] font-semibold text-espresso">Comparison metrics</h2>
             <p className="mt-1 text-sm text-muted">
               Higher memory counts do not imply higher accuracy unless evaluation supports it.
             </p>
@@ -131,12 +131,12 @@ export function LearningLab() {
                       background: chartColors.tooltipBg,
                       border: `1px solid ${chartColors.tooltipBorder}`,
                       borderRadius: 8,
-                      color: palette.ink,
+                      color: palette.espresso,
                     }}
                   />
-                  <Bar dataKey="memories" fill={palette.veranda} name="Memories" radius={4} />
-                  <Bar dataKey="evidence" fill={palette.sky} name="Evidence" radius={4} />
-                  <Bar dataKey="risks" fill={palette.cupid} name="Risks" radius={4} />
+                  <Bar dataKey="memories" fill={palette.burgundy} name="Memories" radius={4} />
+                  <Bar dataKey="evidence" fill={palette.taupe} name="Evidence" radius={4} />
+                  <Bar dataKey="risks" fill={palette.champagne} name="Risks" radius={4} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -207,7 +207,7 @@ function ModeColumn({
       className="space-y-3"
     >
       <div className="flex items-center gap-2">
-        <h2 className="font-heading text-[18px] font-semibold text-ink">{title}</h2>
+        <h2 className="font-heading text-[18px] font-semibold text-espresso">{title}</h2>
         <Badge tone={tone}>{badge}</Badge>
       </div>
       {panel}

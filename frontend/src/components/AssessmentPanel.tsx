@@ -12,7 +12,7 @@ export function AssessmentPanel({
     <div className="space-y-6">
       <div className="panel p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <h3 className="font-heading text-[18px] font-semibold tracking-tight text-ink">{title}</h3>
+          <h3 className="font-heading text-[18px] font-semibold tracking-tight text-espresso">{title}</h3>
           {result.risk_level ? (
             <Badge tone={riskTone(result.risk_level)}>
               Risk: {result.risk_level}
@@ -39,7 +39,7 @@ export function AssessmentPanel({
           <p className="mt-2 text-xs text-muted">Analysis mode: {result.analysis_mode}</p>
         ) : null}
         {result.execution_note ? (
-          <p className="mt-3 text-xs text-ink">{result.execution_note}</p>
+          <p className="mt-3 text-xs text-espresso">{result.execution_note}</p>
         ) : null}
         {result.hindsight_error ? (
           <p className="mt-2 text-xs text-danger">Hindsight: {result.hindsight_error}</p>
@@ -48,7 +48,7 @@ export function AssessmentPanel({
 
       {result.risks && result.risks.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">Risks</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-espresso">Risks</h4>
           <div className="grid gap-3 md:grid-cols-2">
             {result.risks.map((risk, i) => (
               <div key={`${risk.title}-${i}`} className="panel p-4">
@@ -71,7 +71,7 @@ export function AssessmentPanel({
 
       {result.evidence && result.evidence.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">Evidence</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-espresso">Evidence</h4>
           <div className="grid gap-3">
             {result.evidence.map((ev) => (
               <div
@@ -87,7 +87,7 @@ export function AssessmentPanel({
                     </span>
                   ) : null}
                 </div>
-                  <p className="text-sm text-ink leading-relaxed">{ev.claim}</p>
+                  <p className="text-sm text-espresso leading-relaxed">{ev.claim}</p>
                 {ev.quote && ev.quote !== ev.claim ? (
                   <blockquote className="mt-2 border-l-2 border-accent/40 pl-3 text-xs italic text-muted">
                     {ev.quote}
@@ -101,7 +101,7 @@ export function AssessmentPanel({
 
       {result.recommendations && result.recommendations.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-espresso">
             Recommendations
           </h4>
           <ul className="space-y-2">
@@ -127,7 +127,7 @@ export function AssessmentPanel({
 
       {result.testing_checklist && result.testing_checklist.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-espresso">
             Testing checklist
           </h4>
           <ul className="space-y-2">
@@ -146,7 +146,7 @@ export function AssessmentPanel({
 
       {result.unsupported_or_insufficient && result.unsupported_or_insufficient.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-espresso">
             Insufficient / unsupported
           </h4>
           <ul className="list-inside list-disc space-y-1 text-sm text-muted">
@@ -158,8 +158,8 @@ export function AssessmentPanel({
       ) : null}
 
       {result.hindsight_reflect ? (
-        <section className="rounded-[10px] border border-veranda/20 bg-veranda/5 p-4">
-          <h4 className="mb-2 font-heading text-[16px] font-semibold tracking-tight text-ink">
+        <section className="rounded-[10px] border border-burgundy/20 bg-burgundy/5 p-4">
+          <h4 className="mb-2 font-heading text-[16px] font-semibold tracking-tight text-espresso">
             Hindsight reflect
           </h4>
           <p className="whitespace-pre-wrap text-sm text-muted">{result.hindsight_reflect}</p>

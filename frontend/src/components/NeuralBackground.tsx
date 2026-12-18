@@ -33,12 +33,12 @@ export function NeuralBackground({ className }: { className?: string }) {
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.max(22, Math.floor((w * h) / 36000))
+      const count = Math.max(20, Math.floor((w * h) / 38000))
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: (Math.random() - 0.5) * 0.18,
       }))
     }
 
@@ -56,9 +56,9 @@ export function NeuralBackground({ className }: { className?: string }) {
           const dx = pointer.x - n.x
           const dy = pointer.y - n.y
           const d = Math.hypot(dx, dy)
-          if (d < 130 && d > 1) {
-            n.vx += (dx / d) * 0.008
-            n.vy += (dy / d) * 0.008
+          if (d < 120 && d > 1) {
+            n.vx += (dx / d) * 0.006
+            n.vy += (dy / d) * 0.006
           }
         }
       }
@@ -68,9 +68,9 @@ export function NeuralBackground({ className }: { className?: string }) {
           const a = nodes[i]
           const b = nodes[j]
           const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist > 120) continue
-          const alpha = (1 - dist / 120) * 0.32
-          ctx.strokeStyle = `rgba(139, 177, 173, ${alpha})`
+          if (dist > 115) continue
+          const alpha = (1 - dist / 115) * 0.28
+          ctx.strokeStyle = `rgba(118, 46, 64, ${alpha})`
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
@@ -79,9 +79,9 @@ export function NeuralBackground({ className }: { className?: string }) {
       }
 
       for (const n of nodes) {
-        ctx.fillStyle = palette.sky
+        ctx.fillStyle = palette.taupe
         ctx.beginPath()
-        ctx.arc(n.x, n.y, 1.5, 0, Math.PI * 2)
+        ctx.arc(n.x, n.y, 1.4, 0, Math.PI * 2)
         ctx.fill()
       }
 

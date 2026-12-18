@@ -2,15 +2,15 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 const tones: Record<string, string> = {
-  primary: 'bg-veranda/15 text-[#3d5f5b] border-veranda/30',
-  accent: 'bg-cupid/15 text-cupid border-cupid/25',
-  muted: 'bg-white/80 text-muted border-border',
+  primary: 'bg-burgundy/10 text-burgundy border-burgundy/25',
+  accent: 'bg-burgundy/10 text-burgundy border-burgundy/25',
+  muted: 'bg-champagne/70 text-muted border-border',
   danger: 'bg-danger/10 text-danger border-danger/20',
-  warning: 'bg-melon/35 text-[#8a5050] border-melon/50',
+  warning: 'bg-warning/10 text-warning border-warning/25',
   success: 'bg-success/10 text-success border-success/20',
   fact: 'bg-success/10 text-success border-success/20',
-  hypothesis: 'bg-melon/30 text-[#8a5050] border-melon/45',
-  insufficient_evidence: 'bg-sky/25 text-muted border-border',
+  hypothesis: 'bg-warning/10 text-warning border-warning/25',
+  insufficient_evidence: 'bg-champagne text-muted border-border',
 }
 
 export function Badge({

@@ -62,17 +62,17 @@ export function AppShell() {
               cn(
                 'group relative flex h-10 items-center gap-3 rounded-[8px] px-3 text-[14px] font-medium transition-colors',
                 isActive
-                  ? 'bg-veranda/15 text-[#3d5f5b]'
-                  : 'text-muted hover:bg-white/70 hover:text-ink',
+                  ? 'bg-white/10 text-ivory'
+                  : 'text-champagne/80 hover:bg-white/5 hover:text-ivory',
               )
             }
           >
             {({ isActive }) => (
               <>
                 {isActive ? (
-                  <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-veranda" />
+                  <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-ivory" />
                 ) : null}
-                <span className={cn(isActive ? 'text-veranda' : 'text-sky group-hover:text-ink')}>
+                <span className={cn(isActive ? 'text-ivory' : 'text-taupe group-hover:text-ivory')}>
                   {icons[item.to] ?? <BookOpen size={18} />}
                 </span>
                 {item.label}
@@ -85,31 +85,36 @@ export function AppShell() {
   )
 
   return (
-    <div className="min-h-screen bg-lychee lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className="hidden border-r border-border bg-white/80 backdrop-blur-sm lg:flex lg:flex-col">
-        <div className="border-b border-border px-5 py-5">
-          <p className="font-heading text-[22px] font-bold tracking-tight text-ink">SYNAPSE</p>
-          <p className="mt-1 text-[12px] text-muted">Organizational intelligence</p>
+    <div className="min-h-screen bg-ivory lg:grid lg:grid-cols-[240px_1fr]">
+      <aside className="hidden bg-burgundy lg:flex lg:flex-col">
+        <div className="border-b border-white/10 px-5 py-5">
+          <p className="font-heading text-[22px] font-bold tracking-tight text-ivory">SYNAPSE</p>
+          <p className="mt-1 text-[12px] text-champagne/75">Organizational intelligence</p>
         </div>
         {nav}
-        <div className="border-t border-border p-4">
-          <p className="truncate text-[13px] font-medium text-ink">{user?.full_name}</p>
-          <p className="truncate text-[12px] text-muted">
+        <div className="border-t border-white/10 p-4">
+          <p className="truncate text-[13px] font-medium text-ivory">{user?.full_name}</p>
+          <p className="truncate text-[12px] text-champagne/70">
             {user?.organization_name} · {user?.role}
           </p>
-          <Button variant="ghost" size="sm" className="mt-3 w-full justify-start" onClick={onLogout}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-3 w-full justify-start text-champagne hover:bg-white/10 hover:text-ivory"
+            onClick={onLogout}
+          >
             <LogOut size={16} /> Sign out
           </Button>
         </div>
       </aside>
 
       <div className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-white/85 px-4 backdrop-blur-md lg:hidden">
-          <p className="font-heading text-lg font-bold text-ink">SYNAPSE</p>
+        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-border bg-burgundy px-4 lg:hidden">
+          <p className="font-heading text-lg font-bold text-ivory">SYNAPSE</p>
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="rounded-[8px] p-2 text-ink hover:bg-lychee"
+            className="rounded-[8px] p-2 text-ivory hover:bg-white/10"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
@@ -117,10 +122,15 @@ export function AppShell() {
         </header>
 
         {open ? (
-          <div className="border-b border-border bg-white lg:hidden">
+          <div className="border-b border-white/10 bg-burgundy lg:hidden">
             {nav}
-            <div className="border-t border-border p-4">
-              <Button variant="ghost" size="sm" className="w-full justify-start" onClick={onLogout}>
+            <div className="border-t border-white/10 p-4">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="w-full justify-start text-champagne hover:bg-white/10 hover:text-ivory"
+                onClick={onLogout}
+              >
                 <LogOut size={16} /> Sign out
               </Button>
             </div>

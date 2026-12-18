@@ -22,7 +22,7 @@ export function PageHeader({
       className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between"
     >
       <div className="max-w-2xl">
-        <h1 className="font-heading text-[28px] leading-tight tracking-tight text-ink md:text-[32px]">
+        <h1 className="font-heading text-[28px] leading-tight tracking-tight text-espresso md:text-[32px]">
           {title}
         </h1>
         {description ? (

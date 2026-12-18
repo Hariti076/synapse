@@ -177,7 +177,7 @@ export function Preflight() {
               Status:{' '}
               <Badge tone="warning">{result.approval_status || 'pending_human_approval'}</Badge>
             </p>
-            <p className="mt-2 text-xs text-ink">
+            <p className="mt-2 text-xs text-espresso">
               SYNAPSE does not execute production changes. Record a human decision below.
             </p>
             <div className="mt-4">
@@ -271,7 +271,7 @@ export function Preflight() {
                 {outcomeBusy ? <Spinner /> : null}
                 Submit outcome
               </Button>
-              {outcomeMsg ? <p className="text-sm text-ink">{outcomeMsg}</p> : null}
+              {outcomeMsg ? <p className="text-sm text-espresso">{outcomeMsg}</p> : null}
             </form>
           </section>
         </div>

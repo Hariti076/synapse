@@ -18,7 +18,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 import { Badge } from '../components/ui/Badge'
 
-const CHART_COLORS = ['#8BB1AD', '#A7BCBD', '#E6748E', '#E5A9A9', '#243836']
+const CHART_COLORS = ['#762E40', '#B7A18C', '#5C2432', '#E6DCCD', '#292421']
 
 export function Overview() {
   const reduce = useReducedMotion()
@@ -78,29 +78,29 @@ export function Overview() {
             className="panel p-4"
           >
             <p className="text-xs uppercase tracking-wide text-muted">{s.label}</p>
-            <p className="mt-2 font-heading text-[22px] font-semibold text-ink">{s.value}</p>
+            <p className="mt-2 font-heading text-[22px] font-semibold text-espresso">{s.value}</p>
           </motion.div>
         ))}
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <div className="panel p-5">
-          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Memories by type</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-espresso">Memories by type</h2>
           {data.memories_by_type.length === 0 ? (
             <p className="text-sm text-muted">No memory type data yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.memories_by_type}>
-                  <CartesianGrid stroke="#C9D6D4" vertical={false} />
-                  <XAxis dataKey="type" tick={{ fill: '#5A6E6C', fontSize: 12 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#5A6E6C', fontSize: 12 }} />
+                  <CartesianGrid stroke="#DDD2C3" vertical={false} />
+                  <XAxis dataKey="type" tick={{ fill: '#6B5E52', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#6B5E52', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       background: '#FFFFFF',
-                      border: '1px solid #C9D6D4',
+                      border: '1px solid #DDD2C3',
                       borderRadius: 8,
-                      color: '#243836',
+                      color: '#292421',
                     }}
                   />
                   <Bar dataKey="count" radius={[6, 6, 0, 0]}>
@@ -115,33 +115,33 @@ export function Overview() {
         </div>
 
         <div className="panel p-5">
-          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Memory growth</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-espresso">Memory growth</h2>
           {data.memory_growth.length === 0 ? (
             <p className="text-sm text-muted">No growth timeline yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.memory_growth}>
-                  <CartesianGrid stroke="#C9D6D4" vertical={false} />
+                  <CartesianGrid stroke="#DDD2C3" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: '#5A6E6C', fontSize: 10 }}
+                    tick={{ fill: '#6B5E52', fontSize: 10 }}
                     tickFormatter={(v: string) => new Date(v).toLocaleDateString()}
                   />
-                  <YAxis allowDecimals={false} tick={{ fill: '#5A6E6C', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#6B5E52', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
                       background: '#FFFFFF',
-                      border: '1px solid #C9D6D4',
+                      border: '1px solid #DDD2C3',
                       borderRadius: 8,
-                      color: '#243836',
+                      color: '#292421',
                     }}
                     labelFormatter={(v) => new Date(String(v)).toLocaleString()}
                   />
                   <Line
                     type="monotone"
                     dataKey="total"
-                    stroke="#8BB1AD"
+                    stroke="#762E40"
                     strokeWidth={2}
                     dot={false}
                   />
@@ -154,7 +154,7 @@ export function Overview() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <div className="panel p-5">
-          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Recurring failures</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-espresso">Recurring failures</h2>
           {data.recurring_failures.length === 0 ? (
             <p className="text-sm text-muted">No recurring failure records.</p>
           ) : (
@@ -175,14 +175,14 @@ export function Overview() {
         </div>
 
         <div className="panel p-5">
-          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Recent audit</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-espresso">Recent audit</h2>
           {data.recent_audit.length === 0 ? (
             <p className="text-sm text-muted">No audit events yet.</p>
           ) : (
             <ul className="space-y-3">
               {data.recent_audit.map((a, i) => (
                 <li key={`${a.action}-${i}`} className="text-sm">
-                  <p className="font-medium text-ink">{a.action}</p>
+                  <p className="font-medium text-espresso">{a.action}</p>
                   <p className="text-xs text-muted">
                     {a.detail || a.entity_type || '—'} ·{' '}
                     {a.created_at ? new Date(a.created_at).toLocaleString() : ''}

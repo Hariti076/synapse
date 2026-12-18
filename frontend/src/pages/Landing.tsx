@@ -8,12 +8,30 @@ import { Button } from '../components/ui/Button'
 import { useAuth } from '../lib/auth'
 
 const WORKFLOW = [
-  'Mission',
-  'Investigation',
-  'Memory Retrieval',
-  'Risk Analysis',
-  'Human Approval',
-  'Verified Learning',
+  {
+    title: 'Mission',
+    body: 'Assign an investigation in natural language. The agent plans its own path.',
+  },
+  {
+    title: 'Investigation',
+    body: 'Independent tool selection across incidents, solutions, and deployment history.',
+  },
+  {
+    title: 'Memory Retrieval',
+    body: 'Hindsight RECALL surfaces verified organizational experience — not generic docs.',
+  },
+  {
+    title: 'Risk Analysis',
+    body: 'Evidence-grounded risks and recommendations. Thin evidence stays labeled.',
+  },
+  {
+    title: 'Human Approval',
+    body: 'Nothing production-facing moves without an explicit human decision.',
+  },
+  {
+    title: 'Verified Learning',
+    body: 'Only verified outcomes are retained — improving the next investigation.',
+  },
 ] as const
 
 export function Landing() {
@@ -24,19 +42,20 @@ export function Landing() {
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const yCore = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 56])
-  const opacityHero = useTransform(scrollYProgress, [0, 0.75], [1, 0.45])
+  const yCore = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 48])
+  const opacityHero = useTransform(scrollYProgress, [0, 0.8], [1, 0.4])
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-lychee text-ink">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_-5%,rgba(139,177,173,0.28),transparent_50%),radial-gradient(ellipse_at_90%_10%,rgba(230,116,142,0.1),transparent_42%)]" />
+    <div className="relative min-h-screen overflow-x-hidden bg-ivory text-espresso">
+      <div className="texture-ivory pointer-events-none absolute inset-0" />
       <NeuralBackground />
 
       <header className="relative z-20 mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <motion.p
-          initial={reduce ? false : { opacity: 0, y: -6 }}
+          initial={reduce ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="font-heading text-[22px] font-bold tracking-tight text-ink"
+          transition={{ duration: 0.6 }}
+          className="font-display text-[26px] font-semibold tracking-tight text-espresso"
         >
           SYNAPSE
         </motion.p>
@@ -61,38 +80,38 @@ export function Landing() {
       <motion.section
         ref={heroRef}
         style={{ opacity: opacityHero }}
-        className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-12 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-16 md:pt-20"
+        className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 pb-24 pt-14 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-10 md:pt-20"
       >
-        <div>
+        <div className="min-w-0">
           <motion.p
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="font-heading text-[56px] font-bold leading-[1.05] tracking-tight text-ink md:text-[64px] lg:text-[72px]"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, duration: 0.7 }}
+            className="font-display text-[42px] font-semibold leading-[1.05] tracking-tight text-espresso sm:text-[52px] md:text-[60px] lg:text-[68px]"
           >
             SYNAPSE
           </motion.p>
           <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22, duration: 0.55 }}
-            className="mt-6 max-w-xl font-heading text-[22px] font-semibold leading-snug text-ink md:text-[28px]"
+            transition={{ delay: 0.22, duration: 0.75 }}
+            className="mt-7 max-w-xl font-display text-[26px] font-medium leading-[1.25] text-espresso md:text-[34px]"
           >
             Companies change. Employees leave. Intelligence stays.
           </motion.h1>
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.34 }}
-            className="mt-4 text-[16px] text-muted md:text-[17px]"
+            transition={{ delay: 0.36 }}
+            className="mt-5 font-heading text-[17px] font-medium text-burgundy md:text-[18px]"
           >
             Never make the same mistake twice.
           </motion.p>
           <motion.p
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.46 }}
-            className="mt-5 max-w-lg text-[14px] leading-relaxed text-muted md:text-[15px]"
+            transition={{ delay: 0.48 }}
+            className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted"
           >
             An autonomous, memory-powered organizational intelligence agent. It investigates with
             real Hindsight memory, grounds recommendations in evidence, and requires human approval
@@ -101,7 +120,7 @@ export function Landing() {
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.56 }}
+            transition={{ delay: 0.58 }}
             className="mt-10 flex flex-wrap gap-3"
           >
             <Link to={user ? '/app' : '/signin'}>
@@ -118,42 +137,60 @@ export function Landing() {
           </motion.div>
         </div>
 
-        <motion.div style={{ y: yCore }} className="flex justify-center md:justify-end">
+        <motion.div
+          style={{ y: yCore }}
+          className="flex justify-center md:justify-end"
+          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+        >
           <NeuralCore
             state="investigating"
-            size={260}
+            size={280}
             tone="light"
             label="Organizational intelligence core"
           />
         </motion.div>
       </motion.section>
 
-      <section id="workflow" className="relative z-10 border-t border-border/80 py-20">
+      <section id="workflow" className="relative z-10 border-t border-border py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-heading text-[28px] font-semibold tracking-tight text-ink md:text-[32px]">
-            From mission to verified learning
-          </h2>
-          <p className="mt-3 max-w-2xl text-[15px] text-muted">
-            Experiences become reusable intelligence — investigated by the agent, recalled from
-            Hindsight, and retained only when verified.
-          </p>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+          >
+            <p className="text-[12px] font-medium tracking-[0.16em] text-taupe uppercase">
+              Agent workflow
+            </p>
+            <h2 className="mt-3 font-display text-[32px] font-semibold tracking-tight text-espresso md:text-[40px]">
+              From mission to verified learning
+            </h2>
+            <p className="mt-3 max-w-2xl text-[15px] text-muted">
+              Experiences become reusable intelligence — investigated by the agent, recalled from
+              Hindsight, and retained only when verified.
+            </p>
+          </motion.div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WORKFLOW.map((step, i) => (
               <motion.div
-                key={step}
-                initial={reduce ? false : { opacity: 0, y: 12 }}
+                key={step.title}
+                initial={reduce ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ delay: i * 0.05 }}
-                className="panel p-5"
+                whileHover={reduce ? undefined : { y: -2 }}
+                className="panel group p-6 transition-shadow hover:shadow-md"
               >
-                <p className="text-[11px] font-medium tracking-[0.16em] text-sky uppercase">
+                <p className="font-mono text-[11px] tracking-wider text-taupe">
                   {String(i + 1).padStart(2, '0')}
                 </p>
-                <p className="mt-3 font-heading text-[18px] font-semibold text-ink">{step}</p>
-                <p className="mt-2 text-[13px] text-muted">
-                  {i < WORKFLOW.length - 1 ? 'Flows into the next stage' : 'Feeds future missions'}
+                <p className="mt-3 font-heading text-[18px] font-semibold text-espresso">
+                  {step.title}
                 </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted">{step.body}</p>
+                <div className="mt-4 h-px w-10 bg-burgundy/40 transition-all group-hover:w-16" />
               </motion.div>
             ))}
           </div>
@@ -163,7 +200,7 @@ export function Landing() {
       <section className="relative z-10 py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:items-center">
           <div>
-            <h2 className="font-heading text-[28px] font-semibold tracking-tight text-ink md:text-[32px]">
+            <h2 className="font-display text-[32px] font-semibold tracking-tight text-espresso md:text-[40px]">
               Problem → Intelligence
             </h2>
             <motion.div
@@ -173,7 +210,7 @@ export function Landing() {
               className="mt-8 space-y-4"
             >
               <div className="panel p-5">
-                <p className="text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
+                <p className="text-[11px] font-medium tracking-[0.12em] text-taupe uppercase">
                   Without SYNAPSE
                 </p>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted">
@@ -181,12 +218,12 @@ export function Landing() {
                   new name.
                 </p>
               </div>
-              <div className="flex justify-center text-sky">↓</div>
-              <div className="rounded-[14px] border border-veranda/35 bg-veranda/10 p-5">
-                <p className="text-[11px] font-medium tracking-[0.12em] text-veranda uppercase">
+              <div className="flex justify-center text-taupe">↓</div>
+              <div className="rounded-[12px] border border-burgundy/25 bg-burgundy/[0.06] p-5">
+                <p className="text-[11px] font-medium tracking-[0.12em] text-burgundy uppercase">
                   With SYNAPSE
                 </p>
-                <p className="mt-2 text-[14px] leading-relaxed text-ink">
+                <p className="mt-2 text-[14px] leading-relaxed text-espresso">
                   Verified outcomes are retained. The agent recalls them, flags risk, and blocks
                   silent production changes until a human decides.
                 </p>
@@ -196,7 +233,7 @@ export function Landing() {
           <div className="flex justify-center">
             <NeuralCore
               state="learning"
-              size={220}
+              size={240}
               interactive={false}
               tone="light"
               label="Memory joining the network"
@@ -205,10 +242,12 @@ export function Landing() {
         </div>
       </section>
 
-      <section className="relative z-10 border-t border-border/80 py-16">
+      <section className="relative z-10 border-t border-border py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
           <div>
-            <p className="font-heading text-[28px] font-semibold text-ink">Ready to investigate?</p>
+            <p className="font-display text-[28px] font-semibold text-espresso md:text-[32px]">
+              Ready to investigate?
+            </p>
             <p className="mt-2 text-[15px] text-muted">
               Launch the agent console and assign a mission.
             </p>

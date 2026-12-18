@@ -4,7 +4,7 @@ export function Spinner({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-block size-4 animate-spin rounded-full border-2 border-veranda/25 border-t-veranda',
+        'inline-block size-4 animate-spin rounded-full border-2 border-burgundy/20 border-t-burgundy',
         className,
       )}
       role="status"

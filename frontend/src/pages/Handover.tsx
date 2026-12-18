@@ -80,7 +80,7 @@ export function Handover() {
             <h2 className="font-heading text-xl font-semibold">
               Handover · {result.role} / {result.team}
             </h2>
-            <p className="mt-1 text-xs text-ink">{result.disclaimer}</p>
+            <p className="mt-1 text-xs text-espresso">{result.disclaimer}</p>
             {result.hindsight_error ? (
               <p className="mt-2 text-xs text-danger">Hindsight: {result.hindsight_error}</p>
             ) : null}
@@ -91,7 +91,7 @@ export function Handover() {
 
           {result.hindsight_reflect ? (
             <div className="rounded-xl border border-accent/25 bg-surface p-5">
-              <h3 className="font-heading text-lg font-semibold text-ink">Hindsight reflect</h3>
+              <h3 className="font-heading text-lg font-semibold text-espresso">Hindsight reflect</h3>
               <p className="mt-2 whitespace-pre-wrap text-sm text-muted">
                 {result.hindsight_reflect}
               </p>

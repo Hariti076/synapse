@@ -7,7 +7,7 @@ import type {
 import { cn } from '../../lib/cn'
 
 const field =
-  'w-full rounded-[8px] border border-border bg-white px-3 py-2.5 text-[14px] text-ink placeholder:text-sky outline-none transition focus:border-veranda focus:ring-[3px] focus:ring-veranda/20'
+  'w-full rounded-[8px] border border-border bg-white px-3 py-2.5 text-[14px] text-espresso placeholder:text-taupe outline-none transition focus:border-burgundy focus:ring-[3px] focus:ring-burgundy/15'
 
 export function Label({
   htmlFor,

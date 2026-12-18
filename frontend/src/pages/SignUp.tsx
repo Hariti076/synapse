@@ -37,12 +37,12 @@ export function SignUp() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-lychee px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-ivory px-4 py-10 texture-ivory">
       <div className="w-full max-w-md panel p-8">
-        <Link to="/" className="font-heading text-[22px] font-bold tracking-tight text-ink">
+        <Link to="/" className="font-display text-[24px] font-semibold tracking-tight text-espresso">
           SYNAPSE
         </Link>
-        <h1 className="mt-6 font-heading text-[28px] font-semibold tracking-tight text-ink">
+        <h1 className="mt-6 font-heading text-[28px] font-semibold tracking-tight text-espresso">
           Create account
         </h1>
         <p className="mt-2 text-[14px] text-muted">
@@ -122,7 +122,7 @@ export function SignUp() {
 
         <p className="mt-6 text-center text-[14px] text-muted">
           Already have an account?{' '}
-          <Link to="/signin" className="font-medium text-veranda hover:underline">
+          <Link to="/signin" className="font-medium text-burgundy hover:underline">
             Sign in
           </Link>
         </p>

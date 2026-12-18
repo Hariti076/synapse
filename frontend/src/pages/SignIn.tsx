@@ -36,17 +36,17 @@ export function SignIn() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-lychee px-4">
+    <div className="flex min-h-screen items-center justify-center bg-ivory px-4 texture-ivory">
       <div className="w-full max-w-md panel p-8">
-        <Link to="/" className="font-heading text-[22px] font-bold tracking-tight text-ink">
+        <Link to="/" className="font-display text-[24px] font-semibold tracking-tight text-espresso">
           SYNAPSE
         </Link>
-        <h1 className="mt-6 font-heading text-[28px] font-semibold tracking-tight text-ink">
+        <h1 className="mt-6 font-heading text-[28px] font-semibold tracking-tight text-espresso">
           Sign in
         </h1>
         <p className="mt-2 text-[14px] text-muted">
           Demo: {DEMO_CREDENTIALS.email} / org slug{' '}
-          <span className="font-medium text-ink">{DEMO_CREDENTIALS.organization_slug}</span>
+          <span className="font-medium text-espresso">{DEMO_CREDENTIALS.organization_slug}</span>
         </p>
 
         <form className="mt-8 space-y-4" onSubmit={onSubmit}>
@@ -90,7 +90,7 @@ export function SignIn() {
 
         <p className="mt-6 text-center text-[14px] text-muted">
           No account?{' '}
-          <Link to="/signup" className="font-medium text-veranda hover:underline">
+          <Link to="/signup" className="font-medium text-burgundy hover:underline">
             Sign up
           </Link>
         </p>
