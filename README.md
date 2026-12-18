@@ -51,7 +51,9 @@ npm run dev
 
 App: http://localhost:5173
 
-### Demo login (Nexora Technologies)
+### Demo login (Nexora Technologies — demo workspace only)
+
+These credentials are **public demo accounts** for the seeded Nexora org. They are not personal or production secrets. Use only against a local/demo SYNAPSE instance.
 
 | Email | Password | Role |
 |-------|----------|------|
@@ -84,6 +86,14 @@ Same proposal + same Groq model across three modes:
 2. Local SQLite memory only  
 3. Hindsight-powered memory  
 
+## UI preview (Warm Luxury)
+
+Final approved design screenshots (representative set):
+
+- Landing: `docs/ui-redesign-2026/warm-luxury-final/landing-1440.png`
+- Agent Console: `docs/ui-redesign-2026/warm-luxury-final/agent-console-1440.png`
+- Full tour (desktop/mobile): `docs/acceptance/screenshots/`
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
@@ -92,9 +102,11 @@ Same proposal + same Groq model across three modes:
 - [Hindsight & Band AI compliance](docs/COMPLIANCE_HINDSIGHT_BAND.md)
 - [API](docs/API.md)
 - [Install](docs/INSTALL.md)
+- [Submission readiness](docs/SUBMISSION_READINESS_REPORT.md)
 - [Hackathon acceptance report](docs/HACKATHON_ACCEPTANCE_REPORT.md)
 - [Demo script](docs/DEMO_SCRIPT.md)
 - [Band AI Desktop usage](docs/BAND_AI_DESKTOP.md)
+- [LICENSE](LICENSE) (MIT)
 
 ## Tests & builds
 

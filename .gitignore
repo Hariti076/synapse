@@ -1,5 +1,6 @@
 .env
 .env.local
+*.local
 *.db
 __pycache__/
 *.py[cod]
@@ -10,6 +11,7 @@ dist/
 .DS_Store
 .pytest_cache/
 .coverage
+coverage/
 htmlcov/
 playwright-report/
 test-results/
@@ -19,3 +21,6 @@ test-results/
 frontend/playwright/.cache/
 backend/data/
 backend/synapse*.db
+.deepeval/
+backend/.deepeval/
+_local/

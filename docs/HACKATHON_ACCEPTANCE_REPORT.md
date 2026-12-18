@@ -84,16 +84,20 @@ Measurable lift after verified retain (same proposal):
 
 ## 5. Visual / responsive audit — PASS
 
-Palette verified on all primary surfaces: Black `#0C0C14`, Plum `#44142C`, Wine `#642444`, Mist `#E4E4EC`, White `#FFFFFF`.
+**Approved Warm Luxury palette** on all primary surfaces: Ivory `#F8F5EF`, Champagne `#E6DCCD`, Taupe `#B7A18C`, Burgundy `#762E40`, Espresso `#292421`.
 
-**22 screenshots** (desktop 1440×900 + iPhone 13):
+**Acceptance screenshots** (desktop 1440×900 + iPhone 13), re-captured on Warm Luxury:
 
 `docs/acceptance/screenshots/`
 
 - landing, signin, agent-console, overview, memories, incidents, preflight, graph, handover, learning-lab, settings  
 - each with `-desktop.png` and `-mobile.png`
 
-Desktop Agent Console: sidebar + mission assign + DEMO EVENT SIMULATOR + live tool logs.  
+Capture: `node scripts/screenshot_tour.cjs`  
+Curated README set: `docs/ui-redesign-2026/warm-luxury-final/`  
+Pre–Warm Luxury historical shots preserved locally in `_local/historical-acceptance-screenshots/` (not tracked).
+
+Desktop Agent Console: burgundy sidebar + mission assign + DEMO EVENT SIMULATOR + live tool logs.  
 Mobile: hamburger nav, stacked mission form, readable mission cards.
 
 ---

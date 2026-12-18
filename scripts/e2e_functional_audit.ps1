@@ -161,15 +161,19 @@ try {
   Add-Row 'Frontend reachable' 'FAIL' $_.Exception.Message
 }
 
-$out = Join-Path $PSScriptRoot '..\docs\E2E_AUDIT_RESULTS.json'
+$acceptDir = Join-Path $PSScriptRoot '..\docs\acceptance'
+New-Item -ItemType Directory -Force -Path $acceptDir | Out-Null
+$out = Join-Path $acceptDir 'e2e_audit_results.json'
 ($rows | ConvertTo-Json -Depth 5) | Set-Content $out -Encoding utf8
 Write-Host '---RESULTS---'
 $rows | Format-Table Feature, Status -AutoSize
 Write-Host '---COUNTS---'
 $rows | Group-Object Status | ForEach-Object { "$($_.Name)=$($_.Count)" }
 Write-Host "SAVED $out"
-# Export key metrics for restart test
+# Export key metrics for restart test (local-only baseline; gitignored under _local preferred)
+$localDir = Join-Path $PSScriptRoot '..\_local'
+New-Item -ItemType Directory -Force -Path $localDir | Out-Null
 @{
   memory_count           = $an.memory_count
   retained_in_hindsight  = $an.retained_in_hindsight
-} | ConvertTo-Json | Set-Content (Join-Path $PSScriptRoot '..\docs\E2E_AUDIT_BASELINE.json') -Encoding utf8
+} | ConvertTo-Json | Set-Content (Join-Path $localDir 'e2e_audit_baseline.json') -Encoding utf8
