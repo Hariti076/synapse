@@ -1,4 +1,4 @@
-﻿import { Badge, claimTone, riskTone } from './ui/Badge'
+import { Badge, claimTone, riskTone } from './ui/Badge'
 import type { AnalysisResult } from '../lib/types'
 
 export function AssessmentPanel({
@@ -12,7 +12,7 @@ export function AssessmentPanel({
     <div className="space-y-6">
       <div className="panel p-5">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-xl tracking-tight">{title}</h3>
+          <h3 className="font-heading text-[18px] font-semibold tracking-tight text-ink">{title}</h3>
           {result.risk_level ? (
             <Badge tone={riskTone(result.risk_level)}>
               Risk: {result.risk_level}
@@ -33,13 +33,13 @@ export function AssessmentPanel({
           ) : null}
         </div>
         {result.summary ? (
-          <p className="text-sm leading-relaxed text-decanting">{result.summary}</p>
+          <p className="text-sm leading-relaxed text-muted">{result.summary}</p>
         ) : null}
         {result.analysis_mode ? (
-          <p className="mt-2 text-xs text-decanting">Analysis mode: {result.analysis_mode}</p>
+          <p className="mt-2 text-xs text-muted">Analysis mode: {result.analysis_mode}</p>
         ) : null}
         {result.execution_note ? (
-          <p className="mt-3 text-xs text-heather">{result.execution_note}</p>
+          <p className="mt-3 text-xs text-ink">{result.execution_note}</p>
         ) : null}
         {result.hindsight_error ? (
           <p className="mt-2 text-xs text-danger">Hindsight: {result.hindsight_error}</p>
@@ -48,7 +48,7 @@ export function AssessmentPanel({
 
       {result.risks && result.risks.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-display text-lg tracking-tight">Risks</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">Risks</h4>
           <div className="grid gap-3 md:grid-cols-2">
             {result.risks.map((risk, i) => (
               <div key={`${risk.title}-${i}`} className="panel p-4">
@@ -57,9 +57,9 @@ export function AssessmentPanel({
                   <Badge tone={riskTone(risk.severity)}>{risk.severity}</Badge>
                   <Badge tone={claimTone(risk.claim_type)}>{risk.claim_type}</Badge>
                 </div>
-                <p className="text-sm text-decanting">{risk.rationale}</p>
+                <p className="text-sm text-muted">{risk.rationale}</p>
                 {risk.evidence_ids?.length ? (
-                  <p className="mt-2 text-xs text-heather-muted">
+                  <p className="mt-2 text-xs text-muted">
                     Evidence: {risk.evidence_ids.join(', ')}
                   </p>
                 ) : null}
@@ -71,7 +71,7 @@ export function AssessmentPanel({
 
       {result.evidence && result.evidence.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-display text-lg tracking-tight">Evidence</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">Evidence</h4>
           <div className="grid gap-3">
             {result.evidence.map((ev) => (
               <div
@@ -82,14 +82,14 @@ export function AssessmentPanel({
                   <Badge tone="primary">{ev.evidence_id}</Badge>
                   <Badge tone={claimTone(ev.claim_type)}>{ev.claim_type}</Badge>
                   {ev.source_memory_id ? (
-                    <span className="text-xs text-decanting">
+                    <span className="text-xs text-muted">
                       source: {ev.source_memory_id}
                     </span>
                   ) : null}
                 </div>
-                <p className="text-sm text-heather">{ev.claim}</p>
+                  <p className="text-sm text-ink leading-relaxed">{ev.claim}</p>
                 {ev.quote && ev.quote !== ev.claim ? (
-                  <blockquote className="mt-2 border-l-2 border-accent/40 pl-3 text-xs italic text-decanting">
+                  <blockquote className="mt-2 border-l-2 border-accent/40 pl-3 text-xs italic text-muted">
                     {ev.quote}
                   </blockquote>
                 ) : null}
@@ -101,7 +101,9 @@ export function AssessmentPanel({
 
       {result.recommendations && result.recommendations.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-display text-lg tracking-tight">Recommendations</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+            Recommendations
+          </h4>
           <ul className="space-y-2">
             {result.recommendations.map((rec, i) => (
               <li
@@ -125,7 +127,9 @@ export function AssessmentPanel({
 
       {result.testing_checklist && result.testing_checklist.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-display text-lg tracking-tight">Testing checklist</h4>
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+            Testing checklist
+          </h4>
           <ul className="space-y-2">
             {result.testing_checklist.map((item, i) => (
               <li
@@ -133,7 +137,7 @@ export function AssessmentPanel({
                 className="rounded-lg border border-border bg-surface px-4 py-3"
               >
                 <p className="text-sm font-medium">{item.item}</p>
-                <p className="mt-1 text-xs text-decanting">{item.why}</p>
+                <p className="mt-1 text-xs text-muted">{item.why}</p>
               </li>
             ))}
           </ul>
@@ -142,8 +146,10 @@ export function AssessmentPanel({
 
       {result.unsupported_or_insufficient && result.unsupported_or_insufficient.length > 0 ? (
         <section>
-          <h4 className="mb-3 font-display text-lg tracking-tight">Insufficient / unsupported</h4>
-          <ul className="list-inside list-disc space-y-1 text-sm text-decanting">
+          <h4 className="mb-3 font-heading text-[16px] font-semibold tracking-tight text-ink">
+            Insufficient / unsupported
+          </h4>
+          <ul className="list-inside list-disc space-y-1 text-sm text-muted">
             {result.unsupported_or_insufficient.map((u) => (
               <li key={u}>{u}</li>
             ))}
@@ -152,11 +158,11 @@ export function AssessmentPanel({
       ) : null}
 
       {result.hindsight_reflect ? (
-        <section className="rounded-xl border border-accent/25 bg-surface p-4">
-          <h4 className="mb-2 font-display text-lg tracking-tight text-heather">
+        <section className="rounded-[10px] border border-veranda/20 bg-veranda/5 p-4">
+          <h4 className="mb-2 font-heading text-[16px] font-semibold tracking-tight text-ink">
             Hindsight reflect
           </h4>
-          <p className="whitespace-pre-wrap text-sm text-decanting">{result.hindsight_reflect}</p>
+          <p className="whitespace-pre-wrap text-sm text-muted">{result.hindsight_reflect}</p>
         </section>
       ) : null}
     </div>

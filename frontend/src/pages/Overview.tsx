@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   Bar,
   BarChart,
@@ -17,9 +18,10 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 import { Badge } from '../components/ui/Badge'
 
-const CHART_COLORS = ['#C1A0AC', '#F0D9E4', '#806C79', '#4A3F4B', '#E08A8A']
+const CHART_COLORS = ['#8BB1AD', '#A7BCBD', '#E6748E', '#E5A9A9', '#243836']
 
 export function Overview() {
+  const reduce = useReducedMotion()
   const [data, setData] = useState<OverviewAnalytics | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -43,7 +45,7 @@ export function Overview() {
 
   if (loading) return <PageLoader label="Loading overview…" />
   if (error) return <p className="text-danger" role="alert">{error}</p>
-  if (!data) return <p className="text-decanting">No analytics data returned.</p>
+  if (!data) return <p className="text-muted">No analytics data returned.</p>
 
   const usefulness =
     data.recommendation_usefulness_rate == null
@@ -67,31 +69,38 @@ export function Overview() {
       />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        {stats.map((s) => (
-          <div key={s.label} className="panel p-4">
-            <p className="text-xs uppercase tracking-wide text-decanting">{s.label}</p>
-            <p className="mt-2 font-display text-2xl font-semibold text-heather">{s.value}</p>
-          </div>
+        {stats.map((s, i) => (
+          <motion.div
+            key={s.label}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.04 }}
+            className="panel p-4"
+          >
+            <p className="text-xs uppercase tracking-wide text-muted">{s.label}</p>
+            <p className="mt-2 font-heading text-[22px] font-semibold text-ink">{s.value}</p>
+          </motion.div>
         ))}
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <div className="panel p-5">
-          <h2 className="mb-4 font-display text-lg font-semibold">Memories by type</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Memories by type</h2>
           {data.memories_by_type.length === 0 ? (
-            <p className="text-sm text-decanting">No memory type data yet.</p>
+            <p className="text-sm text-muted">No memory type data yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.memories_by_type}>
-                  <CartesianGrid stroke="rgba(118,199,165,0.12)" vertical={false} />
-                  <XAxis dataKey="type" tick={{ fill: '#C1A0AC', fontSize: 12 }} />
-                  <YAxis allowDecimals={false} tick={{ fill: '#C1A0AC', fontSize: 12 }} />
+                  <CartesianGrid stroke="#C9D6D4" vertical={false} />
+                  <XAxis dataKey="type" tick={{ fill: '#5A6E6C', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#5A6E6C', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
-                      background: '#10251D',
-                      border: '1px solid rgba(118,199,165,0.18)',
+                      background: '#FFFFFF',
+                      border: '1px solid #C9D6D4',
                       borderRadius: 8,
+                      color: '#243836',
                     }}
                   />
                   <Bar dataKey="count" radius={[6, 6, 0, 0]}>
@@ -106,32 +115,33 @@ export function Overview() {
         </div>
 
         <div className="panel p-5">
-          <h2 className="mb-4 font-display text-lg font-semibold">Memory growth</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Memory growth</h2>
           {data.memory_growth.length === 0 ? (
-            <p className="text-sm text-decanting">No growth timeline yet.</p>
+            <p className="text-sm text-muted">No growth timeline yet.</p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.memory_growth}>
-                  <CartesianGrid stroke="rgba(118,199,165,0.12)" vertical={false} />
+                  <CartesianGrid stroke="#C9D6D4" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: '#C1A0AC', fontSize: 10 }}
+                    tick={{ fill: '#5A6E6C', fontSize: 10 }}
                     tickFormatter={(v: string) => new Date(v).toLocaleDateString()}
                   />
-                  <YAxis allowDecimals={false} tick={{ fill: '#C1A0AC', fontSize: 12 }} />
+                  <YAxis allowDecimals={false} tick={{ fill: '#5A6E6C', fontSize: 12 }} />
                   <Tooltip
                     contentStyle={{
-                      background: '#10251D',
-                      border: '1px solid rgba(118,199,165,0.18)',
+                      background: '#FFFFFF',
+                      border: '1px solid #C9D6D4',
                       borderRadius: 8,
+                      color: '#243836',
                     }}
                     labelFormatter={(v) => new Date(String(v)).toLocaleString()}
                   />
                   <Line
                     type="monotone"
                     dataKey="total"
-                    stroke="#C1A0AC"
+                    stroke="#8BB1AD"
                     strokeWidth={2}
                     dot={false}
                   />
@@ -144,9 +154,9 @@ export function Overview() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <div className="panel p-5">
-          <h2 className="mb-4 font-display text-lg font-semibold">Recurring failures</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Recurring failures</h2>
           {data.recurring_failures.length === 0 ? (
-            <p className="text-sm text-decanting">No recurring failure records.</p>
+            <p className="text-sm text-muted">No recurring failure records.</p>
           ) : (
             <ul className="space-y-3">
               {data.recurring_failures.map((f) => (
@@ -155,7 +165,7 @@ export function Overview() {
                     <p className="text-sm font-medium">{f.title}</p>
                     {f.severity ? <Badge tone="warning">{f.severity}</Badge> : null}
                   </div>
-                  <p className="mt-1 text-xs text-decanting">
+                  <p className="mt-1 text-xs text-muted">
                     {[f.service, f.team, f.root_cause].filter(Boolean).join(' · ')}
                   </p>
                 </li>
@@ -165,15 +175,15 @@ export function Overview() {
         </div>
 
         <div className="panel p-5">
-          <h2 className="mb-4 font-display text-lg font-semibold">Recent audit</h2>
+          <h2 className="mb-4 font-heading text-[18px] font-semibold text-ink">Recent audit</h2>
           {data.recent_audit.length === 0 ? (
-            <p className="text-sm text-decanting">No audit events yet.</p>
+            <p className="text-sm text-muted">No audit events yet.</p>
           ) : (
             <ul className="space-y-3">
               {data.recent_audit.map((a, i) => (
                 <li key={`${a.action}-${i}`} className="text-sm">
-                  <p className="font-medium text-heather">{a.action}</p>
-                  <p className="text-xs text-decanting">
+                  <p className="font-medium text-ink">{a.action}</p>
+                  <p className="text-xs text-muted">
                     {a.detail || a.entity_type || '—'} ·{' '}
                     {a.created_at ? new Date(a.created_at).toLocaleString() : ''}
                   </p>

@@ -189,7 +189,7 @@ export function Memories() {
               <option value="low">Low</option>
             </Select>
           </div>
-          <label className="flex items-center gap-2 text-sm text-decanting md:col-span-2">
+          <label className="flex items-center gap-2 text-sm text-muted md:col-span-2">
             <input
               type="checkbox"
               checked={form.retain_to_hindsight}
@@ -215,13 +215,13 @@ export function Memories() {
       {loading ? (
         <PageLoader label="Loading memories…" />
       ) : memories.length === 0 ? (
-        <p className="text-decanting">No memories match these filters.</p>
+        <p className="text-muted">No memories match these filters.</p>
       ) : (
         <ul className="space-y-3">
           {memories.map((m) => (
             <li key={m.id} className="panel p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h2 className="font-display text-lg font-semibold">{m.title}</h2>
+                <h2 className="font-heading text-lg font-semibold">{m.title}</h2>
                 <div className="flex flex-wrap gap-2">
                   <Badge tone="primary">{m.memory_type}</Badge>
                   <Badge tone={claimTone(m.verification_status)}>{m.verification_status}</Badge>
@@ -232,8 +232,8 @@ export function Memories() {
                   )}
                 </div>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-decanting">{m.content}</p>
-              <p className="mt-3 text-xs text-decanting">
+              <p className="mt-2 text-sm leading-relaxed text-muted">{m.content}</p>
+              <p className="mt-3 text-xs text-muted">
                 {[m.service, m.team, m.severity, m.source_ref]
                   .filter(Boolean)
                   .join(' · ')}

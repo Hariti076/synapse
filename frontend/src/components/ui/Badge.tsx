@@ -2,15 +2,15 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
 const tones: Record<string, string> = {
-  primary: 'bg-decanting/20 text-heather border-decanting/35',
-  accent: 'bg-heather/10 text-heather border-heather/25',
-  muted: 'bg-funkie/60 text-decanting border-border',
-  danger: 'bg-danger/15 text-danger border-danger/30',
-  warning: 'bg-warning/15 text-warning border-warning/30',
-  success: 'bg-success/15 text-success border-success/30',
-  fact: 'bg-success/15 text-success border-success/30',
-  hypothesis: 'bg-warning/15 text-warning border-warning/30',
-  insufficient_evidence: 'bg-moonscape/25 text-decanting border-border',
+  primary: 'bg-veranda/15 text-[#3d5f5b] border-veranda/30',
+  accent: 'bg-cupid/15 text-cupid border-cupid/25',
+  muted: 'bg-white/80 text-muted border-border',
+  danger: 'bg-danger/10 text-danger border-danger/20',
+  warning: 'bg-melon/35 text-[#8a5050] border-melon/50',
+  success: 'bg-success/10 text-success border-success/20',
+  fact: 'bg-success/10 text-success border-success/20',
+  hypothesis: 'bg-melon/30 text-[#8a5050] border-melon/45',
+  insufficient_evidence: 'bg-sky/25 text-muted border-border',
 }
 
 export function Badge({
@@ -25,7 +25,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-wide uppercase',
+        'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium tracking-[0.04em] uppercase',
         tones[tone] ?? tones.muted,
         className,
       )}

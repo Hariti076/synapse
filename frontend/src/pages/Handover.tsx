@@ -77,29 +77,29 @@ export function Handover() {
       {result ? (
         <div className="space-y-6">
           <div className="panel p-5">
-            <h2 className="font-display text-xl font-semibold">
+            <h2 className="font-heading text-xl font-semibold">
               Handover · {result.role} / {result.team}
             </h2>
-            <p className="mt-1 text-xs text-heather">{result.disclaimer}</p>
+            <p className="mt-1 text-xs text-ink">{result.disclaimer}</p>
             {result.hindsight_error ? (
               <p className="mt-2 text-xs text-danger">Hindsight: {result.hindsight_error}</p>
             ) : null}
-            <pre className="mt-4 whitespace-pre-wrap font-body text-sm leading-relaxed text-decanting">
+            <pre className="mt-4 whitespace-pre-wrap font-body text-sm leading-relaxed text-muted">
               {result.narrative}
             </pre>
           </div>
 
           {result.hindsight_reflect ? (
             <div className="rounded-xl border border-accent/25 bg-surface p-5">
-              <h3 className="font-display text-lg font-semibold text-heather">Hindsight reflect</h3>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-decanting">
+              <h3 className="font-heading text-lg font-semibold text-ink">Hindsight reflect</h3>
+              <p className="mt-2 whitespace-pre-wrap text-sm text-muted">
                 {result.hindsight_reflect}
               </p>
             </div>
           ) : null}
 
           <div>
-            <h3 className="mb-3 font-display text-lg font-semibold">Evidence cited</h3>
+            <h3 className="mb-3 font-heading text-lg font-semibold">Evidence cited</h3>
             <ul className="space-y-3">
               {result.evidence.map((e) => (
                 <li key={e.id} className="panel p-4">
@@ -108,8 +108,8 @@ export function Handover() {
                     <Badge tone={claimTone(e.verification_status)}>{e.verification_status}</Badge>
                   </div>
                   <p className="font-medium">{e.title}</p>
-                  <p className="mt-1 text-sm text-decanting">{e.excerpt}</p>
-                  <p className="mt-2 text-xs text-decanting">
+                  <p className="mt-1 text-sm text-muted">{e.excerpt}</p>
+                  <p className="mt-2 text-xs text-muted">
                     {[e.service, e.source_ref || e.id].filter(Boolean).join(' · ')}
                   </p>
                 </li>

@@ -78,16 +78,16 @@ export function Settings() {
       </div>
 
       <section className="panel p-5">
-        <h2 className="font-display text-xl">Health</h2>
-        <p className="mt-2 text-sm text-decanting">
+        <h2 className="font-heading text-[18px] font-semibold text-ink">Health</h2>
+        <p className="mt-2 text-sm text-muted">
           Service: {health?.service ?? '—'} · Status: {health?.status ?? '—'} · Hindsight connected:{' '}
           {String(health?.hindsight_connected)} · Groq configured: {String(health?.groq_configured)}
         </p>
-        <p className="mt-4 text-sm text-decanting">
+        <p className="mt-4 text-sm text-muted">
           Environment: {data?.env ?? '—'} · Keys location: {data?.notes?.api_keys_location}
         </p>
-        <p className="mt-2 text-sm text-decanting">Band AI Desktop: {data?.notes?.band_ai_desktop}</p>
-        <p className="mt-2 text-sm text-decanting">Credentials: {data?.notes?.credentials_guide}</p>
+        <p className="mt-2 text-sm text-muted">Band AI Desktop: {data?.notes?.band_ai_desktop}</p>
+        <p className="mt-2 text-sm text-muted">Credentials: {data?.notes?.credentials_guide}</p>
       </section>
     </div>
   )
@@ -107,12 +107,12 @@ function IntegrationCard({
   return (
     <div className="panel p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="font-display text-xl">{title}</h2>
+        <h2 className="font-heading text-[18px] font-semibold text-ink">{title}</h2>
         <Badge tone={connected ? 'success' : configured ? 'warning' : 'danger'}>
           {connected ? 'Connected' : configured ? 'Configured · unreachable' : 'Not configured'}
         </Badge>
       </div>
-      <ul className="mt-4 space-y-2 text-sm text-decanting">
+      <ul className="mt-4 space-y-2 text-sm text-muted">
         {details.map((d) => (
           <li key={d}>{d}</li>
         ))}

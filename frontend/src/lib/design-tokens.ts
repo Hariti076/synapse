@@ -1,13 +1,33 @@
-/** Centralized design tokens — mandatory palette. */
+/** SYNAPSE pastel design system — warm light workspace. */
 export const palette = {
-  backInBlack: '#16131F',
-  mountainHeather: '#F0D9E4',
-  decanting: '#C1A0AC',
-  funkieFriday: '#4A3F4B',
-  moonscape: '#806C79',
-  danger: '#E08A8A',
-  warning: '#D4B27A',
-  success: '#8FBFA8',
+  veranda: '#8BB1AD',
+  sky: '#A7BCBD',
+  lychee: '#EDECDB',
+  melon: '#E5A9A9',
+  cupid: '#E6748E',
+  white: '#FFFFFF',
+  /** Primary text — dark teal for accessible contrast on lychee */
+  ink: '#243836',
+  muted: '#5A6E6C',
+  border: '#C9D6D4',
+  danger: '#D45B6A',
+  warning: '#C9922E',
+  success: '#4A9B7A',
+} as const
+
+export const chartColors = {
+  primary: palette.veranda,
+  secondary: palette.sky,
+  highlight: palette.cupid,
+  soft: palette.melon,
+  ink: palette.ink,
+  success: palette.success,
+  warning: palette.warning,
+  danger: palette.danger,
+  grid: '#D5E0DE',
+  tooltipBg: palette.white,
+  tooltipBorder: palette.border,
+  tick: palette.muted,
 } as const
 
 export type AgentVisualState =

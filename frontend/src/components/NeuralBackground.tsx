@@ -33,12 +33,12 @@ export function NeuralBackground({ className }: { className?: string }) {
       canvas.style.width = `${w}px`
       canvas.style.height = `${h}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.max(24, Math.floor((w * h) / 32000))
+      const count = Math.max(22, Math.floor((w * h) / 36000))
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
       }))
     }
 
@@ -56,9 +56,9 @@ export function NeuralBackground({ className }: { className?: string }) {
           const dx = pointer.x - n.x
           const dy = pointer.y - n.y
           const d = Math.hypot(dx, dy)
-          if (d < 140 && d > 1) {
-            n.vx += (dx / d) * 0.01
-            n.vy += (dy / d) * 0.01
+          if (d < 130 && d > 1) {
+            n.vx += (dx / d) * 0.008
+            n.vy += (dy / d) * 0.008
           }
         }
       }
@@ -68,9 +68,9 @@ export function NeuralBackground({ className }: { className?: string }) {
           const a = nodes[i]
           const b = nodes[j]
           const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist > 130) continue
-          const alpha = (1 - dist / 130) * 0.35
-          ctx.strokeStyle = `rgba(193, 160, 172, ${alpha})`
+          if (dist > 120) continue
+          const alpha = (1 - dist / 120) * 0.32
+          ctx.strokeStyle = `rgba(139, 177, 173, ${alpha})`
           ctx.beginPath()
           ctx.moveTo(a.x, a.y)
           ctx.lineTo(b.x, b.y)
@@ -79,9 +79,9 @@ export function NeuralBackground({ className }: { className?: string }) {
       }
 
       for (const n of nodes) {
-        ctx.fillStyle = palette.decanting
+        ctx.fillStyle = palette.sky
         ctx.beginPath()
-        ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2)
+        ctx.arc(n.x, n.y, 1.5, 0, Math.PI * 2)
         ctx.fill()
       }
 

@@ -180,122 +180,128 @@ export function AgentConsole() {
   }
 
   return (
-    <div className="space-y-8">
-      <header className="panel relative overflow-hidden px-6 py-8 md:px-10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_0%,rgba(193,160,172,0.18),transparent_50%)]" />
-        <div className="relative grid gap-8 lg:grid-cols-[1.2fr_auto] lg:items-center">
-          <div>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="font-display text-4xl text-heather md:text-5xl"
-            >
-              SYNAPSE
-            </motion.p>
-            <p className="mt-2 max-w-xl text-sm text-decanting md:text-base">
-              Assign missions in natural language. The agent selects tools, recalls organizational
-              experience, and returns evidence-grounded recommendations — never fabricating progress.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Badge tone="primary">{active.length} active</Badge>
-              <Badge>Human approval required</Badge>
-              <Badge>No autonomous infrastructure changes</Badge>
-            </div>
+    <div className="space-y-5">
+      <header className="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1">
+          <motion.h1
+            initial={reduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="font-heading text-[28px] font-semibold tracking-tight text-ink md:text-[32px]"
+          >
+            Agent Console
+          </motion.h1>
+          <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-muted">
+            Assign missions in natural language. The agent selects tools, recalls organizational
+            experience, and returns evidence-grounded recommendations.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Badge tone="primary">{active.length} active</Badge>
+            <Badge>Human approval required</Badge>
+            <Badge>No autonomous infrastructure changes</Badge>
           </div>
-          <NeuralCore state={visualState} size={180} />
         </div>
+        <NeuralCore
+          state={visualState}
+          size={96}
+          tone="light"
+          className="hidden shrink-0 sm:flex"
+        />
       </header>
 
       {error ? (
-        <div className="rounded-[12px] border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
+        <div className="rounded-[8px] border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
           {error}
         </div>
       ) : null}
 
-      <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
-        <form onSubmit={onAssign} className="panel space-y-4 p-5">
-          <div className="flex items-center gap-2 text-sm font-medium text-heather">
-            <Sparkles size={16} className="text-decanting" /> Assign mission
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {SUGGESTED.map((s) => (
-              <button
-                key={s.title}
-                type="button"
-                className="rounded-full border border-border px-3 py-1 text-xs text-decanting transition hover:border-decanting hover:text-heather"
-                onClick={() => {
-                  setTitle(s.title)
-                  setMission(s.mission)
-                  setService(s.service)
-                }}
-              >
-                {s.title}
-              </button>
-            ))}
-          </div>
-          <label className="block space-y-1.5 text-sm">
-            <span className="text-decanting">Title</span>
+      {/* Primary interaction: mission input */}
+      <form onSubmit={onAssign} className="panel space-y-4 p-5 md:p-6">
+        <div className="flex items-center gap-2 text-[14px] font-semibold text-ink">
+          <Sparkles size={16} className="text-veranda" /> Assign mission
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {SUGGESTED.map((s) => (
+            <button
+              key={s.title}
+              type="button"
+              className="rounded-[8px] border border-border bg-lychee px-3 py-1.5 text-[12px] font-medium text-muted transition hover:border-veranda/30 hover:text-veranda"
+              onClick={() => {
+                setTitle(s.title)
+                setMission(s.mission)
+                setService(s.service)
+              }}
+            >
+              {s.title}
+            </button>
+          ))}
+        </div>
+        <label className="block space-y-1.5">
+          <span className="text-[13px] font-medium text-muted">Title</span>
+          <input
+            className="field"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
+        </label>
+        <label className="block space-y-1.5">
+          <span className="text-[13px] font-medium text-muted">Mission (natural language)</span>
+          <textarea
+            className="field min-h-[112px] resize-y"
+            value={mission}
+            onChange={(e) => setMission(e.target.value)}
+            required
+          />
+        </label>
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="space-y-1.5">
+            <span className="text-[13px] font-medium text-muted">Service</span>
+            <select
+              className="field min-w-[180px]"
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+            >
+              {SERVICES.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex h-10 items-center gap-2 text-[13px] text-muted">
             <input
-              className="w-full rounded-[10px] border border-border bg-black/35 px-3 py-2.5 outline-none focus:border-decanting"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
+              type="checkbox"
+              className="size-4 rounded border-border accent-veranda"
+              checked={memoryEnabled}
+              onChange={(e) => setMemoryEnabled(e.target.checked)}
             />
+            Memory ON (Hindsight)
           </label>
-          <label className="block space-y-1.5 text-sm">
-            <span className="text-decanting">Mission (natural language)</span>
-            <textarea
-              className="min-h-[120px] w-full rounded-[10px] border border-border bg-black/35 px-3 py-2.5 outline-none focus:border-decanting"
-              value={mission}
-              onChange={(e) => setMission(e.target.value)}
-              required
-            />
-          </label>
-          <div className="flex flex-wrap gap-3">
-            <label className="space-y-1.5 text-sm">
-              <span className="text-decanting">Service</span>
-              <select
-                className="block rounded-[10px] border border-border bg-black/35 px-3 py-2"
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-              >
-                {SERVICES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex items-end gap-2 pb-2 text-sm text-decanting">
-              <input
-                type="checkbox"
-                checked={memoryEnabled}
-                onChange={(e) => setMemoryEnabled(e.target.checked)}
-              />
-              Memory ON (Hindsight)
-            </label>
-          </div>
-          <Button type="submit" disabled={busy}>
+          <Button type="submit" disabled={busy} className="ml-auto">
             {busy ? <Loader2 className="animate-spin" size={16} /> : <Sparkles size={16} />}
             {busy ? 'Agent investigating…' : 'Run mission'}
           </Button>
-        </form>
+        </div>
+      </form>
 
-        <section className="space-y-4 rounded-[12px] border border-dashed border-decanting/45 bg-funkie/25 p-5">
-          <div className="flex items-center gap-2 text-sm font-medium text-heather">
-            <Radio size={16} className="text-decanting" />
-            DEMO EVENT SIMULATOR
+      <section className="rounded-[10px] border border-dashed border-border bg-white px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-ink">
+              <Radio size={14} className="text-veranda" />
+              Demo event simulator
+            </div>
+            <p className="mt-1 text-[12px] text-muted">
+              Creates a real signed intake and launches an investigation when live CI/CD is unavailable.
+            </p>
           </div>
-          <p className="text-xs text-decanting">
-            Hackathon path when live CI/CD is unavailable. Creates a real signed intake and launches
-            an investigation mission.
-          </p>
           <div className="flex flex-wrap gap-2">
             {(['deployment_proposal', 'ci_failure', 'concurrency_risk'] as const).map((s) => (
               <Button
                 key={s}
                 type="button"
                 variant="secondary"
+                size="sm"
                 disabled={simBusy}
                 onClick={() => onSimulate(s)}
               >
@@ -303,49 +309,51 @@ export function AgentConsole() {
               </Button>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <aside className="space-y-3">
-          <h2 className="text-sm font-medium tracking-wide text-decanting uppercase">Missions</h2>
-          <ul className="max-h-[520px] space-y-2 overflow-y-auto pr-1">
+      <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
+        <aside className="space-y-4">
+          <h2 className="text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
+            Missions
+          </h2>
+          <ul className="max-h-[480px] space-y-1.5 overflow-y-auto pr-1">
             {missions.map((m) => (
               <li key={m.id}>
                 <button
                   type="button"
                   onClick={() => setSelectedId(m.id)}
                   className={cn(
-                    'w-full rounded-[12px] border px-3 py-3 text-left transition',
+                    'w-full rounded-[8px] border px-3 py-2.5 text-left transition',
                     selectedId === m.id
-                      ? 'border-decanting/60 bg-heather/10'
-                      : 'border-border bg-surface/40 hover:border-decanting/40',
+                      ? 'border-veranda/30 bg-veranda/5'
+                      : 'border-transparent bg-white hover:border-border',
                   )}
                 >
-                  <p className="truncate text-sm font-medium text-heather">{m.title}</p>
-                  <p className="mt-1 text-xs text-decanting">
+                  <p className="truncate text-[13px] font-medium text-ink">{m.title}</p>
+                  <p className="mt-0.5 text-[11px] text-muted">
                     {m.status} · {m.risk_level} · {m.tool_call_count} tools
                   </p>
                 </button>
               </li>
             ))}
             {!missions.length ? (
-              <li className="text-sm text-decanting">No missions yet. Assign one above.</li>
+              <li className="text-[13px] text-muted">No missions yet. Assign one above.</li>
             ) : null}
           </ul>
 
           <div className="panel-quiet p-3">
-            <p className="mb-2 text-xs font-medium tracking-wide text-moonscape uppercase">
+            <p className="mb-2 text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
               Notifications
             </p>
-            <ul className="max-h-40 space-y-2 overflow-y-auto text-xs">
+            <ul className="max-h-36 space-y-2 overflow-y-auto text-[12px]">
               {notifications.slice(0, 8).map((n) => (
-                <li key={n.id} className="border-b border-border/40 pb-2 last:border-0">
-                  <p className="font-medium text-heather">{n.title}</p>
-                  <p className="text-decanting">{n.body}</p>
+                <li key={n.id} className="border-b border-border pb-2 last:border-0">
+                  <p className="font-medium text-ink">{n.title}</p>
+                  <p className="text-muted">{n.body}</p>
                 </li>
               ))}
-              {!notifications.length ? <li className="text-decanting">None yet</li> : null}
+              {!notifications.length ? <li className="text-muted">None yet</li> : null}
             </ul>
           </div>
         </aside>
@@ -353,19 +361,21 @@ export function AgentConsole() {
         <AnimatePresence mode="wait">
           <motion.section
             key={detail?.id || 'empty'}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
+            initial={reduce ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="panel space-y-5 p-5"
+            className="panel space-y-5 p-5 md:p-6"
           >
             {!detail ? (
-              <p className="text-sm text-decanting">Select a mission to inspect recorded execution.</p>
+              <p className="text-sm text-muted">Select a mission to inspect recorded execution.</p>
             ) : (
               <>
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-display text-2xl text-heather md:text-3xl">{detail.title}</h2>
-                    <p className="mt-1 text-sm text-decanting">{detail.mission}</p>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-heading text-[20px] font-semibold tracking-tight text-ink md:text-[22px]">
+                      {detail.title}
+                    </h2>
+                    <p className="mt-1 text-[13px] leading-relaxed text-muted">{detail.mission}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Badge tone="primary">{detail.status}</Badge>
@@ -393,18 +403,18 @@ export function AgentConsole() {
                     {(detail.tools_selected || []).map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-border bg-black/30 px-2 py-1 font-mono text-xs text-heather"
+                        className="rounded-md border border-border bg-lychee px-2 py-1 font-mono text-[11px] text-ink"
                       >
                         {t}
                       </span>
                     ))}
                     {!detail.tools_selected?.length ? (
-                      <span className="text-sm text-decanting">No tools recorded yet</span>
+                      <span className="text-sm text-muted">No tools recorded yet</span>
                     ) : null}
                   </div>
                 </Panel>
 
-                <Panel title="Recorded tool execution timeline">
+                <Panel title="Agent activity log">
                   <EventLog events={detail.events || []} />
                 </Panel>
 
@@ -412,17 +422,17 @@ export function AgentConsole() {
                   <Panel title="Retrieved memories">
                     <ul className="max-h-48 space-y-2 overflow-y-auto text-sm">
                       {(detail.retrieved_memories || []).slice(0, 12).map((m, i) => (
-                        <li key={String(m.id || i)} className="rounded-[10px] bg-black/30 p-2">
-                          <span className="text-heather">
+                        <li key={String(m.id || i)} className="rounded-[8px] bg-lychee p-2.5">
+                          <span className="text-[13px] font-medium text-ink">
                             {String(m.title || m.memory_type || 'memory')}
                           </span>
-                          <p className="mt-1 line-clamp-3 text-xs text-decanting">
+                          <p className="mt-1 line-clamp-3 text-[12px] text-muted">
                             {String(m.text || m.content || '')}
                           </p>
                         </li>
                       ))}
                       {!detail.retrieved_memories?.length ? (
-                        <li className="text-decanting">None retrieved</li>
+                        <li className="text-muted">None retrieved</li>
                       ) : null}
                     </ul>
                   </Panel>
@@ -433,17 +443,17 @@ export function AgentConsole() {
                           <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warning" />
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="text-heather">{r.title}</p>
+                              <p className="text-[13px] font-medium text-ink">{r.title}</p>
                               <Badge tone={claimTone(r.claim_type)}>{r.claim_type}</Badge>
                             </div>
-                            <p className="text-xs text-decanting">
+                            <p className="text-[12px] text-muted">
                               {r.severity} — {r.rationale}
                             </p>
                           </div>
                         </li>
                       ))}
                       {(detail.evidence || []).slice(0, 6).map((e, i) => (
-                        <li key={`e-${i}`} className="text-xs text-decanting">
+                        <li key={`e-${i}`} className="text-[12px] text-muted">
                           Evidence {e.evidence_id}: {e.claim}
                         </li>
                       ))}
@@ -452,12 +462,15 @@ export function AgentConsole() {
                 </div>
 
                 <Panel title="Recommendation">
-                  <p className="text-sm text-heather">{detail.summary}</p>
+                  <p className="text-[14px] text-ink">{detail.summary}</p>
                   <ul className="mt-3 space-y-2 text-sm">
                     {(detail.recommendations || []).map((r, i) => (
-                      <li key={i} className="rounded-[10px] border border-border bg-black/25 px-3 py-2">
+                      <li
+                        key={i}
+                        className="rounded-[8px] border border-border bg-lychee px-3 py-2.5 text-[13px]"
+                      >
                         {r.action}{' '}
-                        <span className="text-xs text-decanting">
+                        <span className="text-[12px] text-muted">
                           ({r.priority}
                           {r.requires_human_approval ? ' · human approval' : ''})
                         </span>
@@ -488,33 +501,34 @@ export function AgentConsole() {
                 </Panel>
 
                 <Panel title="Verified learning outcome">
-                  <p className="mb-3 text-xs text-decanting">
+                  <p className="mb-3 text-[12px] text-muted">
                     Only verified findings are retained to Hindsight — never unverified assumptions.
                   </p>
                   {detail.learning_outcome ? (
-                    <div className="rounded-[10px] border border-border bg-black/30 p-3 text-sm">
-                      <p className="flex items-center gap-2 text-heather">
-                        <CheckCircle2 size={16} /> Learning recorded
+                    <div className="rounded-[8px] border border-border bg-lychee p-3 text-sm">
+                      <p className="flex items-center gap-2 font-medium text-ink">
+                        <CheckCircle2 size={16} className="text-success" /> Learning recorded
                       </p>
-                      <pre className="mt-2 overflow-x-auto text-xs text-decanting">
+                      <pre className="tech-log mt-2 overflow-x-auto text-[11px] text-muted">
                         {JSON.stringify(detail.learning_outcome, null, 2)}
                       </pre>
                     </div>
                   ) : (
                     <div className="space-y-3">
                       <textarea
-                        className="min-h-[70px] w-full rounded-[10px] border border-border bg-black/35 px-3 py-2 text-sm"
+                        className="field min-h-[70px]"
                         value={learnOutcome}
                         onChange={(e) => setLearnOutcome(e.target.value)}
                       />
                       <textarea
-                        className="min-h-[70px] w-full rounded-[10px] border border-border bg-black/35 px-3 py-2 text-sm"
+                        className="field min-h-[70px]"
                         value={learnNote}
                         onChange={(e) => setLearnNote(e.target.value)}
                       />
-                      <label className="flex items-center gap-2 text-sm text-decanting">
+                      <label className="flex items-center gap-2 text-[13px] text-muted">
                         <input
                           type="checkbox"
+                          className="size-4 accent-veranda"
                           checked={predictedAccurate}
                           onChange={(e) => setPredictedAccurate(e.target.checked)}
                         />
@@ -545,12 +559,12 @@ function Stat({
   value: string
 }) {
   return (
-    <div className="rounded-[12px] border border-border bg-black/25 px-3 py-3">
-      <p className="flex items-center gap-2 text-xs text-decanting">
+    <div className="rounded-[8px] border border-border bg-lychee px-3 py-3">
+      <p className="flex items-center gap-2 text-[11px] font-medium text-muted">
         {icon}
         {label}
       </p>
-      <p className="mt-1 text-sm font-medium text-heather">{value}</p>
+      <p className="mt-1 text-[14px] font-semibold text-ink">{value}</p>
     </div>
   )
 }
@@ -561,13 +575,13 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
     <div className="space-y-2">
       <button
         type="button"
-        className="flex w-full items-center justify-between text-left text-sm font-medium text-heather"
+        className="flex w-full items-center justify-between text-left text-[13px] font-semibold text-ink"
         onClick={() => setOpen((v) => !v)}
       >
         {title}
         <ChevronDown
           size={16}
-          className={cn('text-decanting transition', open ? 'rotate-180' : '')}
+          className={cn('text-muted transition', open ? 'rotate-180' : '')}
         />
       </button>
       <AnimatePresence initial={false}>
@@ -578,7 +592,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden"
           >
-            <div className="rounded-[12px] border border-border bg-black/20 p-3">{children}</div>
+            <div className="rounded-[8px] border border-border bg-white p-3">{children}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -588,22 +602,22 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 function EventLog({ events }: { events: MissionEvent[] }) {
   if (!events.length) {
-    return <p className="text-sm text-decanting">No recorded execution events.</p>
+    return <p className="text-sm text-muted">No recorded execution events.</p>
   }
   return (
-    <ol className="max-h-64 space-y-2 overflow-y-auto font-mono text-xs">
+    <ol className="tech-log max-h-64 space-y-1.5 overflow-y-auto text-[11px] leading-relaxed">
       {events.map((e) => (
         <li
           key={e.id}
           className={cn(
-            'rounded-[10px] border px-2 py-2',
-            e.success ? 'border-border/80 bg-black/25' : 'border-danger/40 bg-danger/10',
+            'rounded-[6px] border px-2.5 py-2',
+            e.success ? 'border-border bg-lychee' : 'border-danger/30 bg-danger/5',
           )}
         >
-          <span className="text-decanting">#{e.sequence}</span>{' '}
-          <span className="text-heather">{e.event_type}</span>
-          {e.tool_name ? <span className="text-moonscape"> · {e.tool_name}</span> : null}
-          <p className="mt-1 whitespace-pre-wrap text-decanting">{e.detail}</p>
+          <span className="text-muted">#{e.sequence}</span>{' '}
+          <span className="font-medium text-ink">{e.event_type}</span>
+          {e.tool_name ? <span className="text-veranda"> · {e.tool_name}</span> : null}
+          <p className="mt-1 whitespace-pre-wrap text-muted">{e.detail}</p>
         </li>
       ))}
     </ol>

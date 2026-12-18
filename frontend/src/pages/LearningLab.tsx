@@ -17,7 +17,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { Spinner } from '../components/ui/Spinner'
 import { api, ApiError } from '../lib/api'
 import { NEXORA_DEMO_PROPOSAL } from '../lib/constants'
-import { palette } from '../lib/design-tokens'
+import { chartColors, palette } from '../lib/design-tokens'
 import type { LearningLabResult } from '../lib/types'
 
 export function LearningLab() {
@@ -116,27 +116,27 @@ export function LearningLab() {
           className="space-y-8"
         >
           <div className="panel p-5">
-            <h2 className="font-display text-2xl text-heather">Comparison metrics</h2>
-            <p className="mt-1 text-sm text-decanting">
+            <h2 className="font-heading text-[20px] font-semibold text-ink">Comparison metrics</h2>
+            <p className="mt-1 text-sm text-muted">
               Higher memory counts do not imply higher accuracy unless evaluation supports it.
             </p>
             <div className="mt-6 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData}>
-                  <CartesianGrid stroke="rgba(128,108,121,0.25)" vertical={false} />
-                  <XAxis dataKey="mode" stroke={palette.decanting} tick={{ fill: palette.decanting }} />
-                  <YAxis stroke={palette.decanting} tick={{ fill: palette.decanting }} />
+                  <CartesianGrid stroke={chartColors.grid} vertical={false} />
+                  <XAxis dataKey="mode" stroke={palette.muted} tick={{ fill: palette.muted }} />
+                  <YAxis stroke={palette.muted} tick={{ fill: palette.muted }} />
                   <Tooltip
                     contentStyle={{
-                      background: palette.backInBlack,
-                      border: `1px solid ${palette.moonscape}`,
+                      background: chartColors.tooltipBg,
+                      border: `1px solid ${chartColors.tooltipBorder}`,
                       borderRadius: 8,
-                      color: palette.mountainHeather,
+                      color: palette.ink,
                     }}
                   />
-                  <Bar dataKey="memories" fill={palette.moonscape} name="Memories" radius={4} />
-                  <Bar dataKey="evidence" fill={palette.decanting} name="Evidence" radius={4} />
-                  <Bar dataKey="risks" fill={palette.mountainHeather} name="Risks" radius={4} />
+                  <Bar dataKey="memories" fill={palette.veranda} name="Memories" radius={4} />
+                  <Bar dataKey="evidence" fill={palette.sky} name="Evidence" radius={4} />
+                  <Bar dataKey="risks" fill={palette.cupid} name="Risks" radius={4} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -159,7 +159,7 @@ export function LearningLab() {
                 local ? (
                   <AssessmentPanel result={local} title="Local organizational provenance" />
                 ) : (
-                  <p className="text-sm text-decanting">Local mode unavailable in this response.</p>
+                  <p className="text-sm text-muted">Local mode unavailable in this response.</p>
                 )
               }
             />
@@ -178,7 +178,7 @@ export function LearningLab() {
               }
             />
           </div>
-          <p className="text-sm text-decanting">{result.note}</p>
+          <p className="text-sm text-muted">{result.note}</p>
         </motion.div>
       ) : null}
     </div>
@@ -207,7 +207,7 @@ function ModeColumn({
       className="space-y-3"
     >
       <div className="flex items-center gap-2">
-        <h2 className="font-display text-xl text-heather">{title}</h2>
+        <h2 className="font-heading text-[18px] font-semibold text-ink">{title}</h2>
         <Badge tone={tone}>{badge}</Badge>
       </div>
       {panel}

@@ -14,11 +14,11 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { PageLoader } from '../components/ui/Spinner'
 
 const TYPE_COLORS: Record<string, string> = {
-  service: '#C1A0AC',
-  incident: '#E08A8A',
-  team: '#F0D9E4',
-  memory: '#806C79',
-  root_cause: '#4A3F4B',
+  service: '#8BB1AD',
+  incident: '#E6748E',
+  team: '#A7BCBD',
+  memory: '#E5A9A9',
+  root_cause: '#243836',
 }
 
 function layoutNodes(raw: GraphData['nodes']): Node[] {
@@ -38,13 +38,14 @@ function layoutNodes(raw: GraphData['nodes']): Node[] {
         position: { x: col * 260 + 40, y: row * 110 + 40 },
         data: { label: n.data?.label || n.id },
         style: {
-          background: '#1E1A28',
-          border: `1px solid ${TYPE_COLORS[type] || '#C1A0AC'}`,
-          color: '#F0D9E4',
-          borderRadius: 10,
+          background: '#FFFFFF',
+          border: `1px solid ${TYPE_COLORS[type] || '#8BB1AD'}`,
+          color: '#243836',
+          borderRadius: 8,
           padding: 10,
           fontSize: 12,
           width: 180,
+          boxShadow: '0 1px 2px rgba(16,17,20,0.04)',
         },
       })
     })
@@ -82,10 +83,10 @@ export function Graph() {
         source: e.source,
         target: e.target,
         label: e.label || e.data?.relation,
-        animated: false,
-        style: { stroke: 'rgba(193,160,172,0.5)' },
-        labelStyle: { fill: '#C1A0AC', fontSize: 10 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: '#C1A0AC' },
+        animated: true,
+        style: { stroke: 'rgba(139,177,173,0.55)' },
+        labelStyle: { fill: '#5A6E6C', fontSize: 10 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#8BB1AD' },
       })),
     [data],
   )
@@ -101,17 +102,17 @@ export function Graph() {
       />
       <div className="h-[70vh] overflow-hidden panel">
         {nodes.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-sm text-decanting">
+          <div className="flex h-full items-center justify-center text-sm text-muted">
             No graph nodes returned from the API.
           </div>
         ) : (
           <ReactFlow nodes={nodes} edges={edges} fitView proOptions={{ hideAttribution: true }}>
-            <Background color="rgba(128,108,121,0.2)" gap={24} />
+            <Background color="#C9D6D4" gap={24} />
             <Controls />
             <MiniMap
-              nodeColor="#4A3F4B"
-              maskColor="rgba(22,19,31,0.75)"
-              style={{ background: '#16131F' }}
+              nodeColor="#8BB1AD"
+              maskColor="rgba(237,236,219,0.85)"
+              style={{ background: '#EDECDB' }}
             />
           </ReactFlow>
         )}

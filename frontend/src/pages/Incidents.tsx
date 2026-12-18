@@ -70,7 +70,7 @@ export function Incidents() {
             onChange={(e) => setDescription(e.target.value)}
           />
         </div>
-        <label className="flex items-center gap-2 text-sm text-decanting">
+        <label className="flex items-center gap-2 text-sm text-muted">
           <input
             type="checkbox"
             checked={memoryEnabled}
