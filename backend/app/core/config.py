@@ -41,12 +41,20 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
-        """Normalize provider URLs for SQLAlchemy + psycopg."""
+        """Normalize provider URLs for SQLAlchemy + psycopg (Neon/Render SSL)."""
         url = self.synapse_database_url.strip()
         if url.startswith("postgres://"):
             url = "postgresql+psycopg://" + url[len("postgres://") :]
         elif url.startswith("postgresql://") and "+psycopg" not in url:
             url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        # Cloud Postgres (e.g. Neon) requires TLS; leave local/sqlite unchanged
+        if (
+            url.startswith("postgresql+psycopg://")
+            and "sslmode=" not in url
+            and "localhost" not in url
+            and "127.0.0.1" not in url
+        ):
+            url = f"{url}{'&' if '?' in url else '?'}sslmode=require"
         return url
 
     @property

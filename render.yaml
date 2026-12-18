@@ -1,12 +1,6 @@
-# SYNAPSE API — Render free-tier blueprint
-# Free web service + Free Postgres (expires after 30 days — see docs).
-# Set secret env vars in the Render dashboard (never commit secrets).
-
-databases:
-  - name: synapse-db
-    plan: free
-    databaseName: synapse
-    user: synapse
+# SYNAPSE API — Render free-tier web service
+# Database: external Neon Postgres (free). Set SYNAPSE_DATABASE_URL in the dashboard.
+# Never commit secrets. Do not provision Render Postgres (one free DB limit per workspace).
 
 services:
   - type: web
@@ -25,9 +19,7 @@ services:
       - key: SYNAPSE_SECRET_KEY
         generateValue: true
       - key: SYNAPSE_DATABASE_URL
-        fromDatabase:
-          name: synapse-db
-          property: connectionString
+        sync: false
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
